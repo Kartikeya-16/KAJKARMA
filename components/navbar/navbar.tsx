@@ -28,41 +28,41 @@ export function Navbar() {
                 "sticky top-0 z-50 w-full border-b bg-white",
             )}
         >
-            <nav className="mx-auto flex h-20 w-full max-w-[1298px] items-center justify-between lg:justify-center lg:gap-10 px-0">
+            <nav className="mx-auto flex h-14 sm:h-16 w-full max-w-[1298px] items-center justify-between lg:justify-center lg:gap-8 px-4 sm:px-6 lg:px-0">
                 {/* Logo Section - Wrapped to match Search width (w-9 = 36px) for perfect centering */}
                 <div className="flex cursor-pointer items-center lg:w-9 lg:justify-center">
-                    <Image src="/logo.svg" alt="Logo" width={24} height={24} className="size-6" />
+                    <Image src="/logo.svg" alt="Logo" width={20} height={20} className="size-5 sm:size-6" />
                 </div>
 
                 {/* Desktop Links - Adjusted spacing visually as per image analysis (approx 100-120px) */}
                 {/* Desktop Links - Centered because of flex layout and balanced outer items */}
-                <div className="hidden items-center justify-center gap-6 lg:flex">
+                <div className="hidden items-center justify-center gap-4 lg:gap-5 lg:flex">
                     {links.map((link) => (
                         <a
                             key={link.label}
                             className={cn(
-                                "text-[16px] font-medium text-black hover:text-black/70 transition-colors flex items-center gap-1",
+                                "text-[14px] font-medium text-black hover:text-black/70 transition-colors flex items-center gap-1",
                                 "leading-[100%] tracking-[0%]", // Exact font properties
                                 "font-sans"
                             )}
                             href={link.href}
                         >
                             {link.label}
-                            {link.hasDropdown && <ChevronDown className="h-4 w-4 text-black stroke-[3]" />}
+                            {link.hasDropdown && <ChevronDown className="h-3.5 w-3.5 text-black stroke-[3]" />}
                         </a>
                     ))}
                 </div>
 
                 {/* Search Icon */}
                 {/* Search Icon - Width fixed to w-9 (36px) by the button size itself */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 sm:gap-2">
                     <SearchModal data={blogs}>
                         <Button
                             variant="ghost"
                             size="icon"
-                            className="size-9 hover:bg-transparent"
+                            className="size-8 sm:size-9 hover:bg-transparent"
                         >
-                            <SearchIcon className="size-5 text-black" />
+                            <SearchIcon className="size-4 sm:size-5 text-black" />
                             <span className="sr-only">Search</span>
                         </Button>
                     </SearchModal>
