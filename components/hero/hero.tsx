@@ -53,7 +53,7 @@ export function Hero() {
               </h1>
 
               {/* Subheading */}
-              <p className="text-white/90 font-sans font-normal text-[18px] leading-[1.4] lg:text-[24px] lg:leading-[30px] tracking-[0] mt-6 animate-fade-in">
+              <p className="text-white/90 font-sans font-normal text-[24px] leading-[30px] tracking-[0] mt-6 animate-fade-in">
                 {slides[currentSlide].subtitle}
               </p>
             </div>
