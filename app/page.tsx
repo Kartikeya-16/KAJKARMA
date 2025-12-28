@@ -1,5 +1,9 @@
 import { Navbar } from "@/components/navbar/navbar";
 import { HeroCarousel } from "@/components/hero/hero-carousel";
+import { OurServices } from "@/components/services/our-services";
+import { OutreachSuperpowers } from "@/components/outreach/outreach-superpowers";
+import { TestimonialsSection } from "@/components/testimonials/testimonials-section";
+import { ComparisonSection } from "@/components/comparison/comparison-section";
 
 
 
@@ -9,6 +13,10 @@ export default function Home() {
       <Navbar />
   
       <HeroCarousel />
+      <OurServices />
+      <OutreachSuperpowers />
+      <TestimonialsSection />
+      <ComparisonSection />
       
     </main>
   );

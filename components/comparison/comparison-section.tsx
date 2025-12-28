@@ -1,0 +1,235 @@
+"use client";
+
+import Image from "next/image";
+
+const otherPlatformFeatures = [
+  "Fewer Leads Available",
+  "No Decision-Maker Emails",
+  "Basic or Limited Filters",
+  "Incomplete Business Data",
+  "No AI Personalization",
+  "Restricted Outreach Limits",
+];
+
+const kajkarmaFeatures = [
+  "More Leads, Every Time",
+  "Decision-Maker Contacts Included",
+  "Advanced Data & Filters",
+  "Real-Time Business Coverage",
+  "AI-Powered Personalization",
+  "Unlimited Outreach System",
+];
+
+export function ComparisonSection() {
+  return (
+    <section className="w-full py-16 md:py-20 lg:py-24 relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/comparision.svg"
+          alt="Background"
+          fill
+          className="object-cover object-top"
+        />
+      </div>
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Header Section */}
+        <div className="flex flex-col items-center text-center mb-12 md:mb-16">
+          {/* Badge */}
+          <div className="mb-6">
+            <div 
+              className="px-5 py-2 rounded-full inline-block bg-white"
+              style={{
+                border: '0.8px solid transparent',
+                backgroundImage: 'linear-gradient(white, white), linear-gradient(45deg, #6C219F 24.46%, #9220E1 50.07%, #6C219F 75.67%)',
+                backgroundOrigin: 'border-box',
+                backgroundClip: 'padding-box, border-box',
+              }}
+            >
+              <span className="text-sm font-medium text-gray-700">Why 40K Trust LeadSwift</span>
+            </div>
+          </div>
+
+          {/* Main Heading */}
+          <h2 className="font-clash font-medium text-[32px] sm:text-[40px] md:text-[48px] lg:text-[54px] leading-[1] tracking-[0%] text-center mb-4">
+            <span className="text-gray-900">Not All Lead Gen Tools Are</span>
+            <br />
+            <span className="text-[#7C3AED]">Created Equal</span>
+          </h2>
+
+          {/* Subtitle */}
+          <p className="text-gray-500 text-sm md:text-base">
+            Here's exactly why LeadSwift dominates:
+          </p>
+        </div>
+
+        {/* Comparison Cards */}
+        <div 
+          className="flex flex-col md:flex-row justify-center mx-auto"
+          style={{
+            maxWidth: '984px',
+            gap: '24px',
+          }}
+        >
+          {/* Other Platforms Card */}
+          <div 
+            className="flex-1 rounded-2xl bg-white p-8"
+            style={{
+              minHeight: '600px',
+              border: '1.4px solid transparent',
+              backgroundImage: 'linear-gradient(white, white), linear-gradient(45deg, rgba(85, 68, 202, 0.4) 24.46%, rgba(162, 148, 255, 0.4) 50.07%, rgba(85, 68, 202, 0.4) 75.67%)',
+              backgroundOrigin: 'border-box',
+              backgroundClip: 'padding-box, border-box',
+            }}
+          >
+            {/* Platform Badge */}
+            <div className="flex justify-center mb-6 mt-4">
+              <div className="px-10 py-4 bg-[#191151] rounded-full">
+                <span className="text-white font-semibold text-base tracking-wider uppercase">
+                  Other Platforms
+                </span>
+              </div>
+            </div>
+
+            {/* Support Type with SVG decorations */}
+            <div className="flex items-center justify-center gap-3 mb-10">
+              <Image 
+                src="/Frame 6356772.svg" 
+                alt="decoration" 
+                width={120} 
+                height={24}
+                style={{ filter: 'brightness(0) saturate(100%)' }}
+              />
+              <div className="px-5 py-2.5 bg-[#191151] rounded-full">
+                <span className="text-white font-semibold text-sm">Generic Support</span>
+              </div>
+              <Image 
+                src="/Frame 6356698.svg" 
+                alt="decoration" 
+                width={120} 
+                height={24}
+                style={{ filter: 'brightness(0) saturate(100%)' }}
+              />
+            </div>
+
+            {/* Features List */}
+            <div className="space-y-5 mt-6">
+              {otherPlatformFeatures.map((feature, index) => (
+                <div key={index} className="flex items-center gap-3">
+                  <Image 
+                    src="/x-circle (1) 1.svg" 
+                    alt="x" 
+                    width={24} 
+                    height={24}
+                    className="flex-shrink-0"
+                  />
+                  <span 
+                    className="text-gray-700"
+                    style={{
+                      fontFamily: 'Geist, sans-serif',
+                      fontWeight: 400,
+                      fontSize: '22px',
+                      lineHeight: '24px',
+                      letterSpacing: '0%',
+                    }}
+                  >
+                    {feature}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Kajkarma Card */}
+          <div 
+            className="flex-1 rounded-2xl p-8 text-white"
+            style={{
+              minHeight: '600px',
+              background: 'linear-gradient(180deg, #1F0A3B 17.42%, #601A91 75.2%, #9220E1 113.76%)',
+            }}
+          >
+            {/* Logo with border */}
+            <div className="flex justify-center mb-6 mt-4">
+              <div 
+                className="px-6 py-3 rounded-full"
+                style={{
+                  border: '1px solid rgba(255,255,255,0.3)',
+                }}
+              >
+                <Image 
+                  src="/Logo-13 1 (1).svg" 
+                  alt="Kajkarma" 
+                  width={150} 
+                  height={40}
+                  className="h-8 w-auto"
+                />
+              </div>
+            </div>
+
+            {/* Support Type with SVG decorations */}
+            <div className="flex items-center justify-center gap-3 mb-10">
+              <Image 
+                src="/Frame 6356772.svg" 
+                alt="decoration" 
+                width={120} 
+                height={24}
+                style={{ filter: 'brightness(0) invert(1) opacity(0.6)' }}
+              />
+              <div className="px-5 py-2.5 bg-[#F59E0B] rounded-full">
+                <span className="text-white text-sm font-semibold">Tailored Support</span>
+              </div>
+              <Image 
+                src="/Frame 6356698.svg" 
+                alt="decoration" 
+                width={120} 
+                height={24}
+                style={{ filter: 'brightness(0) invert(1) opacity(0.6)' }}
+              />
+            </div>
+
+            {/* Features List */}
+            <div className="space-y-5 mt-6">
+              {kajkarmaFeatures.map((feature, index) => (
+                <div key={index} className="flex items-center gap-3">
+                  <Image 
+                    src="/check_circle_24dp_E3E3E3_FILL1_wght400_GRAD0_opsz24 1.png" 
+                    alt="check" 
+                    width={24} 
+                    height={24}
+                    className="flex-shrink-0"
+                  />
+                  <span 
+                    className="text-white/90"
+                    style={{
+                      fontFamily: 'Geist, sans-serif',
+                      fontWeight: 400,
+                      fontSize: '22px',
+                      lineHeight: '24px',
+                      letterSpacing: '0%',
+                    }}
+                  >
+                    {feature}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Full Comparison Link */}
+        <div className="flex justify-center mt-8">
+          <a 
+            href="#" 
+            className="flex items-center gap-2 text-gray-700 hover:text-[#7C3AED] transition-colors font-medium"
+          >
+            Full comparison
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
