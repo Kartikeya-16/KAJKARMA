@@ -176,7 +176,7 @@ export function ComparisonSection() {
                 height={24}
                 style={{ filter: 'brightness(0) invert(1) opacity(0.6)' }}
               />
-              <div className="px-5 py-2.5 bg-[#F59E0B] rounded-full">
+              <div className="px-5 py-2.5 bg-[#9220E1] rounded-full">
                 <span className="text-white text-sm font-semibold">Tailored Support</span>
               </div>
               <Image 
