@@ -6,7 +6,7 @@ export default function NavPage() {
         <div className="min-h-screen w-full bg-white">
             <Navbar />
             <EvaluationBanner />
-            {/* The rest of the page is intentionally empty to show just the navbar */}
+          
         </div>
     );
 }

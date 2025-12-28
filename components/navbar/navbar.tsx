@@ -28,7 +28,7 @@ export function Navbar() {
                 "sticky top-0 z-50 w-full border-b bg-white",
             )}
         >
-            <nav className="mx-auto flex h-14 sm:h-16 w-full max-w-[1298px] items-center justify-between lg:justify-center lg:gap-8 px-4 sm:px-6 lg:px-0">
+            <nav className="mx-auto flex lg:h-[3vw] w-full max-w-[1298px] items-center justify-between lg:justify-center lg:gap-8 px-4 sm:px-6 lg:px-0 ">
                 {/* Logo Section - Wrapped to match Search width (w-9 = 36px) for perfect centering */}
                 <div className="flex cursor-pointer items-center lg:w-9 lg:justify-center">
                     <Image src="/logo.svg" alt="Logo" width={20} height={20} className="size-5 sm:size-6" />

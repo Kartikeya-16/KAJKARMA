@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 export function HeroWhats() {
   return (
-    <section className="relative w-full h-[500px] sm:h-[550px] md:h-[600px] lg:h-[700px] xl:h-[750px] overflow-hidden">
+    <section className="relative w-full h-[500px] sm:h-[550px] md:h-[600px] lg:h-[700px] xl:h-[700px] overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
