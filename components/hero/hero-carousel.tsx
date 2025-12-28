@@ -41,18 +41,18 @@ export function HeroCarousel() {
         </div>
 
         {/* Bottom Indicator Dots */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2 z-20">
+        <div className="absolute bottom-4 sm:bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2 flex gap-1.5 sm:gap-2 z-20">
           {slides.map((slide, index) => (
             <button
               key={index}
               onClick={() => setCurrentSlide(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+              className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full transition-all duration-300 ${
                 currentSlide === index 
                   ? slide.type === 'automation' 
-                    ? 'bg-[#8B5CF6] w-4' 
+                    ? 'bg-[#8B5CF6] w-3 sm:w-4' 
                     : slide.type === 'whatsapp'
-                    ? 'bg-[#25D366] w-4'
-                    : 'bg-white w-4'
+                    ? 'bg-[#25D366] w-3 sm:w-4'
+                    : 'bg-white w-3 sm:w-4'
                   : slide.type === 'automation'
                     ? 'bg-gray-400 hover:bg-gray-600'
                     : slide.type === 'whatsapp'

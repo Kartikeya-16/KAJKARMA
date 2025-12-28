@@ -39,22 +39,20 @@ export function FAQSection() {
 
   return (
     <section
-      className="w-full py-16 md:py-20 lg:py-24"
+      className="w-full py-12 sm:py-16 md:py-20 lg:py-24"
       style={{
         background: "linear-gradient(180deg, #110B3B 17.42%, #39208F 75.2%, #6450F0 113.76%)",
       }}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
-        <div className="flex flex-col lg:flex-row justify-between items-start mb-12 md:mb-16 gap-8">
+        <div className="flex flex-col lg:flex-row justify-between items-start mb-8 sm:mb-10 md:mb-12 lg:mb-16 gap-4 sm:gap-6 lg:gap-8">
           {/* Main Heading */}
           <h2
-            className="text-white"
+            className="text-white text-[28px] sm:text-[36px] md:text-[48px] lg:text-[56px] xl:text-[64px] leading-[1.2] lg:leading-[76px]"
             style={{
               fontFamily: "Poppins, sans-serif",
               fontWeight: 500,
-              fontSize: "clamp(30px, 5vw, 64px)",
-              lineHeight: "76px",
               letterSpacing: "0%",
             }}
           >
@@ -65,12 +63,10 @@ export function FAQSection() {
 
           {/* Side Text */}
           <p
-            className="text-white max-w-[400px] lg:text-left text-sm"
+            className="text-white max-w-[400px] lg:text-left text-xs sm:text-sm lg:text-[17px] leading-[1.5]"
             style={{
               fontFamily: "Inter, sans-serif",
               fontWeight: 300,
-              fontSize: "17px",
-              lineHeight: "150%",
               letterSpacing: "0%",
             }}
           >
@@ -90,18 +86,15 @@ export function FAQSection() {
               >
                 <button
                   onClick={() => toggleFAQ(index)}
-                  className="w-full py-6 flex items-start justify-between text-left gap-4"
+                  className="w-full py-4 sm:py-5 md:py-6 flex items-start justify-between text-left gap-3 sm:gap-4"
                 >
                   <div className="flex-1 " >
                     <span
-                      className="text-white block font-medium"
+                      className="text-white block font-medium text-[16px] sm:text-[18px] md:text-[22px] lg:text-[26px] xl:text-[28px] leading-[1.4]"
                       style={{
                         fontFamily: "Poppins, sans-serif",
                         fontWeight: 500,
-                        fontSize: "clamp(18px, 2.5vw, 28px)",
-                        lineHeight: "1.4",
                         letterSpacing: "0%",
-            
                       }}
                     >
                       {item.question}
@@ -114,12 +107,10 @@ export function FAQSection() {
                       }`}
                     >
                       <p
-                        className="text-white max-w-xl"
+                        className="text-white max-w-xl text-xs sm:text-sm lg:text-[15px] leading-[1.6]"
                         style={{
                           fontFamily: "Inter, sans-serif",
                           fontWeight: 400,
-                          fontSize: "15px",
-                          lineHeight: "160%",
                           letterSpacing: "0%",
                         }}
                       >
@@ -129,7 +120,7 @@ export function FAQSection() {
                   </div>
                   
                   <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                    className={`w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
                       isOpen 
                         ? "bg-white" 
                         : "bg-transparent border border-white/40"
@@ -137,12 +128,12 @@ export function FAQSection() {
                   >
                     {/* Arrow icon - points right by default, rotates to point up when open */}
                     <svg
-                      width="18"
-                      height="18"
+                      width="14"
+                      height="14"
                       viewBox="0 0 24 24"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
-                      className={`transition-transform duration-300 ${
+                      className={`transition-transform duration-300 sm:w-4 sm:h-4 md:w-[18px] md:h-[18px] ${
                         isOpen ? "-rotate-45" : "rotate-0"
                       }`}
                     >

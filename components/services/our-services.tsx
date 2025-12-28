@@ -45,14 +45,17 @@ export function OurServices() {
   const [sectionHeight, setSectionHeight] = useState(2500);
 
   useEffect(() => {
-    // Calculate section height on mount
-    if (cardsContainerRef.current) {
-      const containerScrollWidth = cardsContainerRef.current.scrollWidth;
-      const containerClientWidth = cardsContainerRef.current.clientWidth;
-      const scrollableWidth = containerScrollWidth - containerClientWidth;
-      // Multiply scrollable width by 1.5 to slow down the scroll speed
-      setSectionHeight(window.innerHeight + scrollableWidth * 1.5);
-    }
+    const calculateHeight = () => {
+      if (cardsContainerRef.current) {
+        const containerScrollWidth = cardsContainerRef.current.scrollWidth;
+        const containerClientWidth = cardsContainerRef.current.clientWidth;
+        const scrollableWidth = containerScrollWidth - containerClientWidth;
+        // Multiply scrollable width by 1.5 to slow down the scroll speed
+        setSectionHeight(window.innerHeight + scrollableWidth * 1.5);
+      }
+    };
+
+    calculateHeight();
 
     const handleScroll = () => {
       if (!sectionRef.current || !cardsContainerRef.current) return;
@@ -76,18 +79,12 @@ export function OurServices() {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', () => {
-      if (cardsContainerRef.current) {
-        const containerScrollWidth = cardsContainerRef.current.scrollWidth;
-        const containerClientWidth = cardsContainerRef.current.clientWidth;
-        const scrollableWidth = containerScrollWidth - containerClientWidth;
-        setSectionHeight(window.innerHeight + scrollableWidth * 1.5);
-      }
-    });
+    window.addEventListener('resize', calculateHeight);
     handleScroll(); // Initial call
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', calculateHeight);
     };
   }, []);
 
@@ -100,26 +97,23 @@ export function OurServices() {
       <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header Section */}
-          <div className="flex flex-col items-center text-center mb-12 md:mb-16 relative">
-            {/* Floating Robot Icon - positioned to the left */}
-           
-
+          <div className="flex flex-col items-center text-center mb-8 md:mb-12 lg:mb-16 relative">
             {/* Our Services Badge */}
-            <div className="mb-6">
-              <div className="px-5 py-2 border border border-gray-400 rounded-full inline-block">
-                <span className="text-sm font-medium text-gray-700">Our Services</span>
+            <div className="mb-4 md:mb-6">
+              <div className="px-4 py-1.5 md:px-5 md:py-2 border border-gray-400 rounded-full inline-block">
+                <span className="text-xs md:text-sm font-medium text-gray-700">Our Services</span>
               </div>
             </div>
 
             {/* Main Heading */}
-            <h2 className="font-clash font-medium text-[32px] sm:text-[40px] md:text-[48px] lg:text-[54px] leading-[1] tracking-[0%] text-center mb-4">
+            <h2 className="font-clash font-medium text-[24px] sm:text-[32px] md:text-[40px] lg:text-[48px] xl:text-[54px] leading-[1.2] md:leading-[1] tracking-[0%] text-center mb-3 md:mb-4">
               <span className="text-gray-900">Everything Your Brand Needs to</span>
               <br />
-              <span className="text-[#7921CF]" style={{ lineHeight: '54px' }}>Grow and Succeed</span>
+              <span className="text-[#7921CF]">Grow and Succeed</span>
             </h2>
 
             {/* Subtitle */}
-            <p className="text-gray-500 text-sm md:text-base max-w-lg">
+            <p className="text-gray-500 text-xs sm:text-sm md:text-base max-w-lg px-4 md:px-0">
               We deliver design, development, and marketing solutions
               <br className="hidden sm:block" />
               that move your business forward.
@@ -129,24 +123,25 @@ export function OurServices() {
           {/* Service Cards */}
           <div 
             ref={cardsContainerRef}
-            className="flex gap-[10px] overflow-x-hidden pb-4 scrollbar-hide"
+            className="flex gap-2 sm:gap-3 md:gap-[10px] pb-4 scrollbar-hide overflow-x-hidden"
           >
             {services.map((service, index) => (
               <div
                 key={index}
                 className="flex-shrink-0"
                 style={{
-                  width: service.isWide ? '620px' : '420px',
+                  width: service.isWide 
+                    ? 'clamp(280px, 50vw, 620px)' 
+                    : 'clamp(200px, 35vw, 420px)',
                 }}
               >
                 {/* Card */}
                 <div className="group cursor-pointer">
-                  {/* Image Container - Same height for all cards */}
+                  {/* Image Container */}
                   <div 
-                    className={`relative overflow-hidden bg-gradient-to-br ${service.gradient}`}
+                    className={`relative overflow-hidden bg-gradient-to-br ${service.gradient} rounded-xl sm:rounded-2xl md:rounded-[20px]`}
                     style={{
-                      height: '420px',
-                      borderRadius: '20px',
+                      height: 'clamp(220px, 35vw, 420px)',
                     }}
                   >
                     <Image
@@ -161,18 +156,19 @@ export function OurServices() {
                   </div>
 
                   {/* Title with Arrow and Underline */}
-                  <div className="mt-4 text-gray-900 group-hover:text-[#7921CF] transition-colors">
+                  <div className="mt-3 md:mt-4 text-gray-900 group-hover:text-[#7921CF] transition-colors">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-clash font-medium text-base md:text-lg lg:text-xl">
+                      <h3 className="font-clash font-medium text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl">
                         {service.title}
                       </h3>
-                      <div className="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 flex items-center justify-center flex-shrink-0">
                         <svg 
-                          width="20" 
-                          height="20" 
+                          width="14" 
+                          height="14" 
                           viewBox="0 0 24 24" 
                           fill="none" 
                           xmlns="http://www.w3.org/2000/svg"
+                          className="sm:w-4 sm:h-4 md:w-5 md:h-5"
                         >
                           <path 
                             d="M7 17L17 7M17 7H7M17 7V17" 
