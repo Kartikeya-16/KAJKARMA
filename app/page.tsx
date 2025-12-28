@@ -4,6 +4,8 @@ import { OurServices } from "@/components/services/our-services";
 import { OutreachSuperpowers } from "@/components/outreach/outreach-superpowers";
 import { TestimonialsSection } from "@/components/testimonials/testimonials-section";
 import { ComparisonSection } from "@/components/comparison/comparison-section";
+import { FAQSection } from "@/components/faq/faq-section";
+import { FooterSection } from "@/components/footer/footer-section";
 
 
 
@@ -17,6 +19,8 @@ export default function Home() {
       <OutreachSuperpowers />
       <TestimonialsSection />
       <ComparisonSection />
+      <FAQSection />
+      <FooterSection />
       
     </main>
   );
