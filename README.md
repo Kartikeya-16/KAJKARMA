@@ -1,5 +1,27 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Setup
+
+### 1. Environment Variables
+
+Copy `.env.local.example` to `.env.local` and configure:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Required variables:
+- `MONGODB_URI` - MongoDB connection string (get free cluster at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas))
+- `RESEND_API_KEY` - Email API key from [Resend](https://resend.com)
+
+### 2. Admin Panel
+
+Access the admin panel at `/admin/login`:
+- Email: `admin@gmail.com`
+- Password: `admin1234`
+
+The admin dashboard shows all contact form submissions and sends email alerts to `kartikeya16.sharma@gmail.com` when new submissions arrive.
+
 ## Getting Started
 
 First, run the development server:
