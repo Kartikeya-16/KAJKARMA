@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'kajkarma-admin-secret-key-2024';
 
-// Admin credentials (in production, store hashed password in DB)
+
 const ADMIN_EMAIL = 'admin@gmail.com';
 const ADMIN_PASSWORD_HASH = bcrypt.hashSync('admin1234', 10);
 
