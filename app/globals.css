@@ -32,6 +32,14 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Inter';
+  src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  font-style: normal;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -48,6 +56,10 @@
 /* Ensure Clash Grotesk Variable is available */
 .font-clash {
   font-family: var(--font-clash);
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -88,4 +100,424 @@ body {
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ===================================
+   AI LAMP HERO SECTION STYLES
+   =================================== */
+
+.ai-lamp-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-lamp-bg {
+  background: linear-gradient(180deg, #1F0A3B 17.42%, #601A91 75.2%, #9220E1 113.76%);
+}
+
+/* AI Assistant Text Styles */
+.ai-assistant-text {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.95) 20%,
+    rgba(230, 210, 255, 0.85) 45%,
+    rgba(200, 160, 245, 0.65) 70%,
+    rgba(160, 120, 210, 0.45) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+.ai-text-glow {
+  filter: drop-shadow(0 0 30px rgba(200, 150, 255, 0.7))
+          drop-shadow(0 0 60px rgba(170, 100, 240, 0.5))
+          drop-shadow(0 0 100px rgba(147, 51, 234, 0.4))
+          drop-shadow(0 20px 60px rgba(147, 51, 234, 0.3));
+}
+
+.ai-text-dim {
+  filter: drop-shadow(0 0 8px rgba(180, 120, 255, 0.15));
+  opacity: 0.6;
+}
+
+/* Upper Glow - Light spreading up from lamp to text */
+.lamp-upper-glow {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  max-width: 100vw;
+  height: 350px;
+  background: conic-gradient(
+    from 90deg at 50% 100%,
+    transparent 0deg,
+    transparent 40deg,
+    rgba(180, 130, 255, 0.25) 70deg,
+    rgba(200, 160, 255, 0.4) 85deg,
+    rgba(220, 180, 255, 0.5) 90deg,
+    rgba(200, 160, 255, 0.4) 95deg,
+    rgba(180, 130, 255, 0.25) 110deg,
+    transparent 140deg,
+    transparent 360deg
+  );
+  transform-origin: center bottom;
+  pointer-events: none;
+  mask-image: linear-gradient(to top, white 0%, white 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, white 0%, white 70%, transparent 100%);
+}
+
+/* Lamp Light Cone - The upward glow */
+.lamp-light-cone {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  max-width: 95vw;
+  height: 300px;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 100%,
+    rgba(200, 160, 255, 0.45) 0%,
+    rgba(180, 130, 255, 0.3) 15%,
+    rgba(160, 100, 240, 0.2) 30%,
+    rgba(140, 80, 220, 0.1) 50%,
+    rgba(120, 60, 200, 0.05) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Outer glow for lamp bar */
+.lamp-bar-outer-glow {
+  position: absolute;
+  width: 700px;
+  max-width: 95vw;
+  height: 60px;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 50%,
+    rgba(180, 140, 255, 0.4) 0%,
+    rgba(160, 120, 240, 0.2) 40%,
+    transparent 70%
+  );
+  filter: blur(15px);
+  pointer-events: none;
+}
+
+/* Lamp Bar - The horizontal glowing element */
+.lamp-bar {
+  width: 550px;
+  max-width: 85vw;
+  height: 5px;
+  border-radius: 3px;
+  position: relative;
+  z-index: 10;
+  transition: all 0.12s ease;
+}
+
+.lamp-bar-on {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 170, 255, 0.5) 10%,
+    rgba(230, 210, 255, 0.9) 30%,
+    rgba(255, 250, 255, 1) 50%,
+    rgba(230, 210, 255, 0.9) 70%,
+    rgba(200, 170, 255, 0.5) 90%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.9),
+    0 0 20px rgba(200, 170, 255, 0.8),
+    0 0 40px rgba(180, 140, 255, 0.7),
+    0 0 60px rgba(160, 120, 240, 0.5),
+    0 0 80px rgba(147, 51, 234, 0.4),
+    0 0 120px rgba(147, 51, 234, 0.3),
+    0 -5px 40px rgba(200, 170, 255, 0.5),
+    0 5px 40px rgba(147, 51, 234, 0.3);
+}
+
+.lamp-bar-off {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(180, 140, 255, 0.15) 15%,
+    rgba(220, 200, 255, 0.25) 50%,
+    rgba(180, 140, 255, 0.15) 85%,
+    transparent 100%
+  );
+  box-shadow: 0 0 15px rgba(180, 140, 255, 0.15);
+}
+
+/* Lamp Shadow - Below the lamp bar */
+.lamp-shadow {
+  width: 650px;
+  max-width: 90vw;
+  height: 180px;
+  margin: 0 auto;
+  margin-top: 15px;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 0%,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.4) 30%,
+    rgba(0, 0, 0, 0.15) 60%,
+    transparent 100%
+  );
+  transform: scaleY(0.4) scaleX(1.1);
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+/* CTA Button */
+.cta-button {
+  background: linear-gradient(135deg, #9333ea 0%, #7c3aed 50%, #8b5cf6 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 18px 36px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow:
+    0 4px 25px rgba(147, 51, 234, 0.45),
+    0 0 50px rgba(147, 51, 234, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 35px rgba(147, 51, 234, 0.55),
+    0 0 70px rgba(147, 51, 234, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Ambient glow pulse for when lamp is on */
+@keyframes glowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 30px rgba(200, 150, 255, 0.7))
+            drop-shadow(0 0 60px rgba(170, 100, 240, 0.5))
+            drop-shadow(0 0 100px rgba(147, 51, 234, 0.4))
+            drop-shadow(0 20px 60px rgba(147, 51, 234, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 35px rgba(200, 150, 255, 0.8))
+            drop-shadow(0 0 70px rgba(170, 100, 240, 0.6))
+            drop-shadow(0 0 110px rgba(147, 51, 234, 0.5))
+            drop-shadow(0 25px 70px rgba(147, 51, 234, 0.35));
+  }
+}
+
+.ai-text-glow {
+  animation: glowPulse 3.5s ease-in-out infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .lamp-upper-glow {
+    height: 250px;
+    width: 100%;
+  }
+  
+  .lamp-light-cone {
+    height: 200px;
+    width: 100%;
+  }
+  
+  .lamp-shadow {
+    height: 120px;
+  }
+}
+
+/* ===================================
+   LAMP BACKGROUND ANIMATION STYLES
+   =================================== */
+
+.lamp-bg-animation-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  /* Dark background to prevent white flash */
+  background-color: #0C081E;
+  border-radius: 16px;
+}
+
+@media (min-width: 640px) {
+  .lamp-bg-animation-container {
+    border-radius: 24px;
+  }
+}
+
+/* Dark base background - always visible immediately */
+.lamp-bg-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(180deg, #0C081E 0%, #0C081E 100%);
+}
+
+.lamp-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  will-change: opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  opacity: 0;
+}
+
+/* Mobile - scale up and center the lamp */
+@media (max-width: 479px) {
+  .lamp-bg-layer {
+    background-size: 250% auto;
+    background-position: 50% 45%;
+  }
+}
+
+/* Small mobile to large mobile */
+@media (min-width: 480px) and (max-width: 639px) {
+  .lamp-bg-layer {
+    background-size: 180% auto;
+    background-position: 50% 42%;
+  }
+}
+
+/* Tablet */
+@media (min-width: 640px) and (max-width: 767px) {
+  .lamp-bg-layer {
+    background-size: 140% auto;
+    background-position: center 40%;
+  }
+}
+
+/* Large Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .lamp-bg-layer {
+    background-size: 120% auto;
+    background-position: center 35%;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .lamp-bg-layer {
+    background-size: 100% auto;
+    background-position: center top;
+  }
+}
+
+/* Layer 1 - Base dark state */
+.lamp-bg-layer-1 {
+  z-index: 1;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lamp-bg-layer-1.loaded {
+  opacity: 1;
+}
+
+/* Layer 2 - Mid glow (smooth fade in) */
+.lamp-bg-layer-2 {
+  z-index: 2;
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lamp-bg-layer-2.visible {
+  opacity: 1;
+}
+
+/* Layer 3 - Full glow (smooth fade in initially) */
+.lamp-bg-layer-3 {
+  z-index: 3;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lamp-bg-layer-3.visible {
+  opacity: 1;
+}
+
+/* During flickering - fast but smooth transitions like tube light */
+.lamp-bg-layer-3.flickering {
+  transition: opacity 0.03s ease-out;
+}
+
+/* Subtle breathing animation after flicker completes */
+@keyframes lampBreathing {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.03);
+  }
+}
+
+.lamp-bg-layer-3.visible:not(.flickering) {
+  animation: lampBreathing 5s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+/* ===================================
+   AI HERO TEXT STYLES
+   =================================== */
+
+/* Badge styling */
+.ai-badge {
+  animation: fadeInDown 0.6s ease-out 0.3s both;
+}
+
+/* AI Assistant gradient text glow animation */
+.ai-assistant-gradient-text {
+  animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+/* CTA Button hover effects */
+.ai-cta-btn {
+  animation: fadeInUp 0.6s ease-out 0.7s both;
+}
+
+.ai-cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 30px rgba(147, 51, 234, 0.5),
+    0 0 60px rgba(147, 51, 234, 0.3) !important;
+}
+
+.ai-cta-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Fade animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

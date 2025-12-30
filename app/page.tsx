@@ -7,6 +7,7 @@ import { ComparisonSection } from "@/components/comparison/comparison-section";
 import { FAQSection } from "@/components/faq/faq-section";
 import { ContactSection } from "@/components/contact/contact-section";
 import { FooterSection } from "@/components/footer/footer-section";
+import { AILampHero } from "@/components/ai/ai-lamp-hero";
 
 
 
@@ -17,11 +18,13 @@ export default function Home() {
       <Navbar />
   
       <HeroCarousel />
+ 
       <OurServices />
       <OutreachSuperpowers />
       <TestimonialsSection />
       <ComparisonSection />
       <FAQSection />
+      <AILampHero />
       <ContactSection />
       <FooterSection />
       
