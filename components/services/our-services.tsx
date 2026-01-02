@@ -50,8 +50,10 @@ export function OurServices() {
         const containerScrollWidth = cardsContainerRef.current.scrollWidth;
         const containerClientWidth = cardsContainerRef.current.clientWidth;
         const scrollableWidth = containerScrollWidth - containerClientWidth;
-        // Multiply scrollable width by 1.5 to slow down the scroll speed
-        setSectionHeight(window.innerHeight + scrollableWidth * 1.5);
+        // On mobile (< 768px), use smaller multiplier to reduce empty space
+        const isMobile = window.innerWidth < 768;
+        const multiplier = isMobile ? 0.8 : 1.5;
+        setSectionHeight(window.innerHeight + scrollableWidth * multiplier);
       }
     };
 
@@ -94,36 +96,31 @@ export function OurServices() {
       className="relative bg-white"
       style={{ height: `${sectionHeight}px` }}
     >
-      <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header Section */}
-          <div className="flex flex-col items-center text-center mb-8 md:mb-12 lg:mb-16 relative">
-            {/* Our Services Badge */}
-            <div className="mb-4 md:mb-6">
-              <div className="px-4 py-1.5 md:px-5 md:py-2 border border-gray-400 rounded-full inline-block">
-                <span className="text-xs md:text-sm font-medium text-gray-700">Our Services</span>
+      <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-4 sm:pt-6 md:pt-8">
+        <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+          <div className="flex flex-col items-center text-center mb-4 sm:mb-6 md:mb-8 lg:mb-12 relative">
+            <div className="mb-2 sm:mb-3 md:mb-4">
+              <div className="px-3 py-1 sm:px-4 sm:py-1.5 md:px-5 md:py-2 border border-gray-400 rounded-full inline-block">
+                <span className="text-[10px] sm:text-xs md:text-sm font-medium text-gray-700">Our Services</span>
               </div>
             </div>
 
-            {/* Main Heading */}
-            <h2 className="font-clash font-medium text-[24px] sm:text-[32px] md:text-[40px] lg:text-[48px] xl:text-[54px] leading-[1.2] md:leading-[1] tracking-[0%] text-center mb-3 md:mb-4">
+            <h2 className="font-clash font-medium text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[48px] 2xl:text-[54px] leading-[1.2] md:leading-[1.1] tracking-[0%] text-center mb-2 sm:mb-3 md:mb-4">
               <span className="text-gray-900">Everything Your Brand Needs to</span>
               <br />
               <span className="text-[#7921CF]">Grow and Succeed</span>
             </h2>
 
-            {/* Subtitle */}
-            <p className="text-gray-500 text-xs sm:text-sm md:text-base max-w-lg px-4 md:px-0">
+            <p className="text-gray-500 text-[10px] sm:text-xs md:text-sm lg:text-base max-w-lg px-2 sm:px-4 md:px-0">
               We deliver design, development, and marketing solutions
               <br className="hidden sm:block" />
               that move your business forward.
             </p>
           </div>
 
-          {/* Service Cards */}
           <div 
             ref={cardsContainerRef}
-            className="flex gap-2 sm:gap-3 md:gap-[10px] pb-4 scrollbar-hide overflow-x-hidden"
+            className="flex gap-2 sm:gap-3 md:gap-[10px] pb-2 sm:pb-3 md:pb-4 scrollbar-hide overflow-x-hidden"
           >
             {services.map((service, index) => (
               <div
@@ -131,17 +128,15 @@ export function OurServices() {
                 className="flex-shrink-0"
                 style={{
                   width: service.isWide 
-                    ? 'clamp(280px, 50vw, 620px)' 
-                    : 'clamp(200px, 35vw, 420px)',
+                    ? 'clamp(220px, 45vw, 620px)' 
+                    : 'clamp(160px, 32vw, 420px)',
                 }}
               >
-                {/* Card */}
                 <div className="group cursor-pointer">
-                  {/* Image Container */}
                   <div 
-                    className={`relative overflow-hidden bg-gradient-to-br ${service.gradient} rounded-xl sm:rounded-2xl md:rounded-[20px]`}
+                    className={`relative overflow-hidden bg-gradient-to-br ${service.gradient} rounded-lg sm:rounded-xl md:rounded-2xl lg:rounded-[20px]`}
                     style={{
-                      height: 'clamp(220px, 35vw, 420px)',
+                      height: 'clamp(160px, 30vw, 420px)',
                     }}
                   >
                     <Image
@@ -155,20 +150,19 @@ export function OurServices() {
                     />
                   </div>
 
-                  {/* Title with Arrow and Underline */}
-                  <div className="mt-3 md:mt-4 text-gray-900 group-hover:text-[#7921CF] transition-colors">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-clash font-medium text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl">
+                  <div className="mt-2 sm:mt-3 md:mt-4 text-gray-900 group-hover:text-[#7921CF] transition-colors">
+                    <div className="flex items-center justify-between gap-1 sm:gap-2">
+                      <h3 className="font-clash font-medium text-[10px] sm:text-xs md:text-sm lg:text-base xl:text-lg">
                         {service.title}
                       </h3>
-                      <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 flex items-center justify-center flex-shrink-0">
+                      <div className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 flex items-center justify-center flex-shrink-0">
                         <svg 
-                          width="14" 
-                          height="14" 
+                          width="12" 
+                          height="12" 
                           viewBox="0 0 24 24" 
                           fill="none" 
                           xmlns="http://www.w3.org/2000/svg"
-                          className="sm:w-4 sm:h-4 md:w-5 md:h-5"
+                          className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5"
                         >
                           <path 
                             d="M7 17L17 7M17 7H7M17 7V17" 
@@ -180,8 +174,7 @@ export function OurServices() {
                         </svg>
                       </div>
                     </div>
-                    {/* Underline */}
-                    <div className="h-[1px] w-full bg-gray-900 group-hover:bg-[#7921CF] transition-colors mt-2"></div>
+                    <div className="h-[1px] w-full bg-gray-900 group-hover:bg-[#7921CF] transition-colors mt-1.5 sm:mt-2"></div>
                   </div>
                 </div>
               </div>

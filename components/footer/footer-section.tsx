@@ -25,24 +25,22 @@ const otherLinks = [
 export function FooterSection() {
   return (
     <footer
-      className="w-full pt-12 sm:pt-16 md:pt-20 lg:pt-24 pb-6 sm:pb-8"
+      className="w-full pt-8 sm:pt-10 md:pt-14 lg:pt-20 pb-4 sm:pb-6 md:pb-8"
       style={{ backgroundColor: "#130624" }}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Card Section */}
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
         <div
-          className="w-full max-w-[1240px] mx-auto mb-10 sm:mb-12 md:mb-16"
+          className="w-full max-w-[1240px] mx-auto mb-6 sm:mb-8 md:mb-10 lg:mb-14"
           style={{
             backgroundColor: "#F7F6FF",
-            borderRadius: "20px",
-            padding: "16px",
+            borderRadius: "16px",
+            padding: "12px",
           }}
         >
           <div className="flex flex-col lg:flex-row gap-4 sm:gap-6">
-            {/* Left Side - Start Your Success Journey */}
-            <div className="flex-1 p-4 sm:p-6 flex flex-col justify-center">
+            <div className="flex-1 p-3 sm:p-4 md:p-5 lg:p-6 flex flex-col justify-center">
               <h2
-                className="text-[28px] sm:text-[36px] md:text-[48px] lg:text-[60px] xl:text-[72px] leading-[1.1] lg:leading-[68px]"
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-[72px] leading-[1.1] lg:leading-[1.05]"
                 style={{
                   fontFamily: "Clash Grotesk, sans-serif",
                   fontWeight: 500,
@@ -56,7 +54,7 @@ export function FooterSection() {
               </h2>
               
               <p
-                className="mt-4 sm:mt-6 text-gray-600 max-w-md text-sm sm:text-base lg:text-lg leading-[1.4]"
+                className="mt-3 sm:mt-4 md:mt-5 lg:mt-6 text-gray-600 max-w-md text-[10px] sm:text-xs md:text-sm lg:text-base xl:text-lg leading-[1.4]"
                 style={{
                   fontFamily: "Geist, sans-serif",
                   fontWeight: 400,
@@ -67,13 +65,12 @@ export function FooterSection() {
               </p>
             </div>
 
-            {/* Right Side - Contact Information */}
             <div
-              className="lg:w-[450px] p-5 sm:p-6 md:p-8 lg:p-10 rounded-xl lg:rounded-2xl self-start"
+              className="lg:w-[450px] p-4 sm:p-5 md:p-6 lg:p-8 xl:p-10 rounded-lg sm:rounded-xl lg:rounded-2xl self-start"
               style={{ backgroundColor: "rgba(111, 92, 243, 0.12)" }}
             >
               <h3
-                className="text-[#130624] mb-2 sm:mb-3 text-xl sm:text-2xl md:text-[28px] lg:text-[35px] leading-[1.1]"
+                className="text-[#130624] mb-1.5 sm:mb-2 md:mb-3 text-lg sm:text-xl md:text-2xl lg:text-[28px] xl:text-[35px] leading-[1.1]"
                 style={{
                   fontFamily: "Geist, sans-serif",
                   fontWeight: 600,
@@ -84,7 +81,7 @@ export function FooterSection() {
               </h3>
               
               <p
-                className="text-gray-500 mb-4 sm:mb-5 text-xs sm:text-[13px] leading-[1.5]"
+                className="text-gray-500 mb-3 sm:mb-4 md:mb-5 text-[10px] sm:text-xs md:text-[13px] leading-[1.5]"
                 style={{
                   fontFamily: "Geist, sans-serif",
                   fontWeight: 400,

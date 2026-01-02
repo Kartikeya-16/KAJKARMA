@@ -96,27 +96,23 @@ export function OutreachSuperpowers() {
   };
 
   return (
-    <section className="w-full py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <div className="flex flex-col items-center text-center mb-8 sm:mb-10 md:mb-12 lg:mb-16">
-          {/* Outreach superpowers Badge */}
-          <div className="mb-4 md:mb-6">
-            <div className="px-4 py-1.5 md:px-5 md:py-2 border border-gray-400 rounded-full inline-block">
-              <span className="text-xs md:text-sm font-medium text-gray-700">Outreach superpowers</span>
+    <section className="w-full py-8 sm:py-10 md:py-14 lg:py-20 bg-white">
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+        <div className="flex flex-col items-center text-center mb-6 sm:mb-8 md:mb-10 lg:mb-14">
+          <div className="mb-2 sm:mb-3 md:mb-4">
+            <div className="px-3 py-1 sm:px-4 sm:py-1.5 md:px-5 md:py-2 border border-gray-400 rounded-full inline-block">
+              <span className="text-[10px] sm:text-xs md:text-sm font-medium text-gray-700">Outreach superpowers</span>
             </div>
           </div>
 
-          {/* Main Heading */}
-          <h2 className="font-clash font-medium text-[24px] sm:text-[32px] md:text-[40px] lg:text-[48px] xl:text-[54px] leading-[1.2] md:leading-[1] tracking-[0%] text-center mb-3 md:mb-4">
+          <h2 className="font-clash font-medium text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[48px] 2xl:text-[54px] leading-[1.2] md:leading-[1.1] tracking-[0%] text-center mb-2 sm:mb-3 md:mb-4">
             <span className="text-gray-900">All the email automation</span>
             <br />
             <span className="text-gray-900">you </span>
             <span className="text-[#9220E1]">actually need</span>
           </h2>
 
-          {/* Subtitle */}
-          <p className="text-gray-500 text-xs sm:text-sm md:text-base">
+          <p className="text-gray-500 text-[10px] sm:text-xs md:text-sm lg:text-base">
             Rotation, throttling, A/B tests, schedules & tracking.
           </p>
         </div>

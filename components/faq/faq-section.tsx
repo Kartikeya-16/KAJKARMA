@@ -39,17 +39,15 @@ export function FAQSection() {
 
   return (
     <section
-      className="w-full py-12 sm:py-16 md:py-20 lg:py-24"
+      className="w-full py-8 sm:py-10 md:py-14 lg:py-20"
       style={{
         background: "linear-gradient(180deg, #110B3B 17.42%, #39208F 75.2%, #6450F0 113.76%)",
       }}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <div className="flex flex-col lg:flex-row justify-between items-start mb-8 sm:mb-10 md:mb-12 lg:mb-16 gap-4 sm:gap-6 lg:gap-8">
-          {/* Main Heading */}
+      <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row justify-between items-start mb-6 sm:mb-8 md:mb-10 lg:mb-14 gap-3 sm:gap-4 md:gap-6 lg:gap-8">
           <h2
-            className="text-white text-[28px] sm:text-[36px] md:text-[48px] lg:text-[56px] xl:text-[64px] leading-[1.2] lg:leading-[76px]"
+            className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-[56px] 2xl:text-[64px] leading-[1.2] lg:leading-[1.15]"
             style={{
               fontFamily: "Poppins, sans-serif",
               fontWeight: 500,
@@ -61,9 +59,8 @@ export function FAQSection() {
             Asked Questions
           </h2>
 
-          {/* Side Text */}
           <p
-            className="text-white max-w-[400px] lg:text-left text-xs sm:text-sm lg:text-[17px] leading-[1.5]"
+            className="text-white max-w-[400px] lg:text-left text-[10px] sm:text-xs md:text-sm lg:text-base leading-[1.5]"
             style={{
               fontFamily: "Inter, sans-serif",
               fontWeight: 300,

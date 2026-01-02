@@ -1,5 +1,10 @@
 import { Navbar } from "@/components/navbar/navbar";
 import { HeroCarousel } from "@/components/hero/hero-carousel";
+import { WhatWeDoSection } from "@/components/what-we-do/what-we-do-section";
+import { WhatAutomationSection } from "@/components/automation/what-automation-section";
+import { ExploreAutomationsSection } from "@/components/automation/explore-automations-section";
+import { WeBuildSection } from "@/components/automation/we-build-section";
+import { HowWeGetStartedSection } from "@/components/automation/how-we-get-started-section";
 import { OurServices } from "@/components/services/our-services";
 import { OutreachSuperpowers } from "@/components/outreach/outreach-superpowers";
 import { TestimonialsSection } from "@/components/testimonials/testimonials-section";
@@ -18,7 +23,11 @@ export default function Home() {
       <Navbar />
   
       <HeroCarousel />
- 
+      <WhatWeDoSection />
+      <WhatAutomationSection />
+      <ExploreAutomationsSection />
+      <WeBuildSection />
+      <HowWeGetStartedSection />
       <OurServices />
       <OutreachSuperpowers />
       <TestimonialsSection />
