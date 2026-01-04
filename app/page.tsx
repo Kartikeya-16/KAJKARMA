@@ -23,11 +23,11 @@ export default function Home() {
       <Navbar />
   
       <HeroCarousel />
-      <WhatWeDoSection />
-      <WhatAutomationSection />
-      <ExploreAutomationsSection />
-      <WeBuildSection />
-      <HowWeGetStartedSection />
+      {/* <WhatWeDoSection /> */}
+      {/* <WhatAutomationSection /> */}
+      {/* <ExploreAutomationsSection /> */}
+      {/* <WeBuildSection /> / */}
+      {/* <HowWeGetStartedSection /> */}
       <OurServices />
       <OutreachSuperpowers />
       <TestimonialsSection />
