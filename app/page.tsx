@@ -13,6 +13,8 @@ import { FAQSection } from "@/components/faq/faq-section";
 import { ContactSection } from "@/components/contact/contact-section";
 import { FooterSection } from "@/components/footer/footer-section";
 import { AILampHero } from "@/components/ai/ai-lamp-hero";
+import { WeCraftSection } from "@/components/we-craft/we-craft-section";
+import { OurPackageSection } from "@/components/package/our-package-section";
 
 
 
@@ -23,17 +25,19 @@ export default function Home() {
       <Navbar />
   
       <HeroCarousel />
-      {/* <WhatWeDoSection /> */}
-      {/* <WhatAutomationSection /> */}
-      {/* <ExploreAutomationsSection /> */}
-      {/* <WeBuildSection /> / */}
-      {/* <HowWeGetStartedSection /> */}
+      {/* <WhatWeDoSection />
+      <WhatAutomationSection />
+      <ExploreAutomationsSection />
+      <WeBuildSection />
+      <HowWeGetStartedSection /> */}
       <OurServices />
       <OutreachSuperpowers />
       <TestimonialsSection />
       <ComparisonSection />
       <FAQSection />
+      {/* <OurPackageSection /> */}
       <AILampHero />
+      {/* <WeCraftSection /> */}
       <ContactSection />
       <FooterSection />
       

@@ -22,7 +22,7 @@ export function WhatAutomationSection() {
                 className="relative w-[calc(100%-20px)] sm:w-[calc(100%-30px)] aspect-[460/540] rounded-[24px] overflow-hidden ml-[20px] sm:ml-[30px] z-10 bg-white"
               >
                 <Image
-                  src="/automation-robot.png"
+                  src="/ai.png"
                   alt="AI Automation Robot"
                   fill
                   className="object-cover"

@@ -41,7 +41,7 @@ export function FAQSection() {
     <section
       className="w-full py-8 sm:py-10 md:py-14 lg:py-20"
       style={{
-        background: "linear-gradient(180deg, #110B3B 17.42%, #39208F 75.2%, #6450F0 113.76%)",
+        background: "linear-gradient(180deg, #1F0A3B 22%, #601A91 64%, #9220E1 93%)",
       }}
     >
       <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8">

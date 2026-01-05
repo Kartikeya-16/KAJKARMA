@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 
 // Faulty tube light flicker pattern - irregular timing like real tube lights
 const FLICKER_PATTERN = [
@@ -27,51 +27,21 @@ const FLICKER_PATTERN = [
 
 export function LampBackgroundAnimation() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isInView, setIsInView] = useState(false);
-  const [hasAnimated, setHasAnimated] = useState(false);
   const [imagesLoaded, setImagesLoaded] = useState(false);
-  const [animationPhase, setAnimationPhase] = useState(0);
   const [flickerIndex, setFlickerIndex] = useState(-1);
-  const [currentOpacity, setCurrentOpacity] = useState(1);
+  const [currentOpacity, setCurrentOpacity] = useState(0);
+  const [isFullyVisible, setIsFullyVisible] = useState(false);
+  const [hasFlickered, setHasFlickered] = useState(false);
 
   // Image URLs
   const imageUrls = [
     "https://www.qubetics.com/images/bg-anim1.svg",
     "https://www.qubetics.com/images/bg-anim2.svg",
-    "https://www.qubetics.com/images/bg-anim3.png",
+    "/ai.png",
   ];
 
-  // Intersection Observer - detect when section comes into view
+  // Preload all images on mount
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            setIsInView(true);
-            setHasAnimated(true); // Only animate once
-          }
-        });
-      },
-      {
-        threshold: 0.3, // Trigger when 30% of the section is visible
-        rootMargin: '0px',
-      }
-    );
-
-    observer.observe(container);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [hasAnimated]);
-
-  // Preload all images when section comes into view
-  useEffect(() => {
-    if (!isInView) return;
-
     let loadedCount = 0;
     const totalImages = imageUrls.length;
     const imageElements: HTMLImageElement[] = [];
@@ -99,33 +69,48 @@ export function LampBackgroundAnimation() {
         img.onerror = null;
       });
     };
-  }, [isInView]);
+  }, []);
 
-  // Start animation sequence once images are loaded
+  // Intersection Observer - trigger only when section is fully visible
   useEffect(() => {
-    if (!imagesLoaded) return;
+    if (!containerRef.current) return;
 
-    // Phase 1: First image visible, fade in second
-    const phase1Timer = setTimeout(() => {
-      setAnimationPhase(1);
-    }, 300);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          // Check if at least 85% of the section is visible
+          if (entry.intersectionRatio >= 0.85) {
+            setIsFullyVisible(true);
+          }
+        });
+      },
+      {
+        threshold: [0.85, 0.9, 0.95, 1.0], // Multiple thresholds for accuracy
+        rootMargin: "0px",
+      }
+    );
 
-    // Phase 2: Second image visible, fade in third
-    const phase2Timer = setTimeout(() => {
-      setAnimationPhase(2);
-    }, 900);
-
-    // Phase 3: Start tube light flicker after third image fades in
-    const flickerStartTimer = setTimeout(() => {
-      setFlickerIndex(0);
-    }, 2100);
+    observer.observe(containerRef.current);
 
     return () => {
-      clearTimeout(phase1Timer);
-      clearTimeout(phase2Timer);
+      observer.disconnect();
+    };
+  }, []);
+
+  // Start flicker animation only when fully visible and images loaded
+  useEffect(() => {
+    if (!imagesLoaded || !isFullyVisible || hasFlickered) return;
+
+    // Start tube light flicker when section is fully in view
+    const flickerStartTimer = setTimeout(() => {
+      setFlickerIndex(0);
+      setHasFlickered(true);
+    }, 200);
+
+    return () => {
       clearTimeout(flickerStartTimer);
     };
-  }, [imagesLoaded]);
+  }, [imagesLoaded, isFullyVisible, hasFlickered]);
 
   // Faulty tube light flicker effect
   useEffect(() => {
@@ -146,43 +131,50 @@ export function LampBackgroundAnimation() {
     }
   }, [flickerIndex]);
 
-  // Determine third image opacity
+  // Determine third image opacity (flicker effect only)
   const getThirdImageOpacity = () => {
-    if (animationPhase < 2) return 0;
-    if (flickerIndex < 0) return 1; // Before flicker starts - full opacity
-    if (flickerIndex >= FLICKER_PATTERN.length) return 1; // After flicker - stable
+    // Before section is fully visible - show dim state
+    if (!isFullyVisible && !hasFlickered) return 0.15;
+    // Before flicker starts - off
+    if (flickerIndex < 0) return 0;
+    // After flicker - stable
+    if (flickerIndex >= FLICKER_PATTERN.length) return 1;
     return currentOpacity;
   };
-
-  const isFlickering = flickerIndex >= 0 && flickerIndex < FLICKER_PATTERN.length;
 
   return (
     <div ref={containerRef} className="lamp-bg-animation-container">
       {/* Dark base background - prevents white flash */}
       <div className="lamp-bg-base" />
       
-      {/* Layer 1 - Dark state */}
+      {/* Layer 1 - Dark state - always visible */}
       <div
-        className={`lamp-bg-layer lamp-bg-layer-1 ${imagesLoaded ? 'loaded' : ''}`}
+        className="lamp-bg-layer"
         style={{
           backgroundImage: `url('${imageUrls[0]}')`,
+          opacity: imagesLoaded ? 1 : 0,
+          zIndex: 1,
         }}
       />
 
-      {/* Layer 2 - Mid glow */}
+      {/* Layer 2 - Mid glow - always visible */}
       <div
-        className={`lamp-bg-layer lamp-bg-layer-2 ${animationPhase >= 1 ? 'visible' : ''}`}
+        className="lamp-bg-layer"
         style={{
           backgroundImage: `url('${imageUrls[1]}')`,
+          opacity: imagesLoaded ? 1 : 0,
+          zIndex: 2,
         }}
       />
 
-      {/* Layer 3 - Full glow with tube light flicker */}
+      {/* Layer 3 - Full glow with tube light flicker only */}
       <div
-        className={`lamp-bg-layer lamp-bg-layer-3 ${animationPhase >= 2 ? 'visible' : ''} ${isFlickering ? 'flickering' : ''}`}
+        className="lamp-bg-layer"
         style={{
           backgroundImage: `url('${imageUrls[2]}')`,
           opacity: getThirdImageOpacity(),
+          zIndex: 3,
+          transition: !hasFlickered ? 'opacity 0.3s ease' : undefined,
         }}
       />
     </div>

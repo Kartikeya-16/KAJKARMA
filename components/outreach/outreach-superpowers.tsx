@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useCallback } from 'react';
 
 interface OutreachCard {
   number: string;
@@ -79,6 +79,29 @@ const outreachCards: OutreachCard[] = [
 
 export function OutreachSuperpowers() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleMouseEnter = useCallback((index: number) => {
+    // Clear any pending timeout
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    // Add a small delay before switching to prevent rapid flickering
+    timeoutRef.current = setTimeout(() => {
+      setHoveredIndex(index);
+    }, 120); // 150ms delay for smoother switching
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    // Clear any pending timeout
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+    // Add delay before resetting to default
+    timeoutRef.current = setTimeout(() => {
+      setHoveredIndex(null);
+    }, 100);
+  }, []);
 
   const getCardStyle = (index: number) => {
     const isActive = hoveredIndex === null ? index === 0 : hoveredIndex === index;
@@ -126,14 +149,14 @@ export function OutreachSuperpowers() {
             return (
               <div
                 key={index}
-                className="rounded-[12px] md:rounded-[16px] transition-all duration-300 cursor-pointer p-5 sm:p-6 md:p-[30px_28px]"
+                className="rounded-[12px] md:rounded-[16px] transition-all duration-700 ease-in-out cursor-pointer p-5 sm:p-6 md:p-[30px_28px]"
                 style={{
                   width: '100%',
                   minHeight: '180px',
                   ...cardStyle,
                 }}
-                onMouseEnter={() => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
+                onMouseEnter={() => handleMouseEnter(index)}
+                onMouseLeave={handleMouseLeave}
               >
                 {/* Top Row - Icon and Number */}
                 <div className="flex items-start justify-between mb-3 md:mb-4">
