@@ -22,97 +22,70 @@ export function OurPackageSection() {
     "Ongoing Project Support",
   ];
 
-  const featureTextStyle = {
-    fontFamily: "'Geist', sans-serif",
-    fontWeight: 400,
-    fontSize: "16px",
-    lineHeight: "22px",
-    color: "#000000",
-  };
-
   return (
     <section className="relative w-full overflow-hidden">
       {/* Top white background - 12% */}
-      <div className="absolute top-0 left-0 right-0 h-[12%] bg-white z-0" />
+      <div className="absolute top-0 left-0 right-0 h-[8%] sm:h-[12%] bg-white z-0" />
       
       {/* Bottom gradient background - 88% */}
       <div 
-        className="absolute bottom-0 left-0 right-0 h-[88%] z-0"
+        className="absolute bottom-0 left-0 right-0 h-[92%] sm:h-[88%] z-0"
         style={{
           background: "linear-gradient(180deg, #1F0A3B 22%, #601A91 64%, #9220E1 94%)",
         }}
       />
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 md:py-20">
         {/* Heading - Using Mask group.svg */}
-        <div className="flex justify-center mb-4">
+        <div className="flex justify-center mb-2 sm:mb-4">
           <Image
             src="/Mask group.svg"
             alt="Our Package"
             width={600}
             height={120}
-            className="w-auto h-auto max-w-full"
+            className="w-[280px] sm:w-[400px] md:w-[500px] lg:w-auto h-auto"
             priority
           />
         </div>
 
         {/* Subtitle */}
         <p 
-          className="text-center mt-4 text-white/70"
+          className="text-center mt-2 sm:mt-4 text-white/70 text-sm sm:text-base md:text-lg lg:text-2xl px-4"
           style={{
             fontFamily: "'Geist', sans-serif",
             fontWeight: 400,
-            fontSize: "24px",
-            lineHeight: "22px",
+            lineHeight: "1.4",
           }}
         >
           Rotation, throttling, A/B tests, schedules & tracking.
         </p>
 
         {/* Cards Container */}
-        <div className="mt-12 flex flex-col gap-8">
+        <div className="mt-8 sm:mt-12 flex flex-col gap-6 sm:gap-8">
           {/* First Row - For Business */}
-          <div className="flex flex-col lg:flex-row gap-6 justify-center">
+          <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 justify-center">
             {/* Left Card - For Business */}
-            
             <div 
-              className="bg-white flex-1 max-w-[856px] flex flex-col"
-              style={{
-                borderRadius: "24px",
-                border: "1.6px solid #E5E5E5",
-                padding: "32px",
-              }}
+              className="bg-white flex-1 max-w-[856px] flex flex-col rounded-2xl sm:rounded-3xl border border-gray-200 p-5 sm:p-6 md:p-8"
             >
               <h3 
-                className="text-black mb-1"
-                style={{
-                  fontFamily: "'Clash Grotesk Variable', sans-serif",
-                  fontWeight: 500,
-                  fontSize: "40px",
-                  lineHeight: "48px",
-                }}
+                className="text-black font-clash font-medium text-2xl sm:text-3xl md:text-4xl leading-tight"
               >
                 For Business
               </h3>
-              <div className="w-full h-[1px] bg-black/40 my-4" />
-            
+              <div className="w-full h-[1px] bg-black/40 my-3 sm:my-4" />
 
               {/* Price and Toggle */}
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
                 <span 
-                  className="text-black"
-                  style={{
-                    fontFamily: "'Clash Grotesk Variable', sans-serif",
-                    fontWeight: 500,
-                    fontSize: "36px",
-                  }}
+                  className="text-black font-clash font-medium text-2xl sm:text-3xl md:text-4xl"
                 >
                   $999
                 </span>
                 
                 {/* Toggle - Purple outline style */}
                 <div 
-                  className="flex items-center rounded-full p-[3px]"
+                  className="flex items-center rounded-full p-[3px] w-fit"
                   style={{
                     border: "1.5px solid #9220E1",
                     background: "#fff",
@@ -120,24 +93,20 @@ export function OurPackageSection() {
                 >
                   <button
                     onClick={() => setBusinessPlan("basic")}
-                    className="px-5 py-1.5 rounded-full text-sm font-medium transition-all"
+                    className="px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all"
                     style={{
                       background: businessPlan === "basic" ? "#9220E1" : "transparent",
                       color: businessPlan === "basic" ? "#fff" : "#333",
-                      fontFamily: "'Geist', sans-serif",
-                      fontSize: "14px",
                     }}
                   >
                     Basic
                   </button>
                   <button
                     onClick={() => setBusinessPlan("premium")}
-                    className="px-5 py-1.5 rounded-full text-sm font-medium transition-all"
+                    className="px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all"
                     style={{
                       background: businessPlan === "premium" ? "#9220E1" : "transparent",
                       color: businessPlan === "premium" ? "#fff" : "#333",
-                      fontFamily: "'Geist', sans-serif",
-                      fontSize: "14px",
                     }}
                   >
                     Premium
@@ -145,34 +114,31 @@ export function OurPackageSection() {
                 </div>
               </div>
 
-              {/* Features List - Blue ticks */}
-              <div className="space-y-4 flex-1">
+              {/* Features List */}
+              <div className="space-y-3 sm:space-y-4 flex-1">
                 {businessFeatures.map((feature, index) => (
-                  <div key={index} className="flex items-start gap-3">
+                  <div key={index} className="flex items-start gap-2 sm:gap-3">
                     <Image
                       src="/check_circle_24dp_E3E3E3_FILL1_wght400_GRAD0_opsz24 1 (1).svg"
                       alt="check"
-                      width={22}
-                      height={22}
-                      className="mt-0.5 flex-shrink-0"
+                      width={20}
+                      height={20}
+                      className="mt-0.5 flex-shrink-0 w-5 h-5 sm:w-[22px] sm:h-[22px]"
                     />
-                    <span style={featureTextStyle}>
+                    <span className="text-black text-sm sm:text-base leading-relaxed">
                       {feature}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="w-full h-[1px] bg-black/20 my-4" />
+              <div className="w-full h-[1px] bg-black/20 my-3 sm:my-4" />
 
-              {/* CTA Button - Purple */}
+              {/* CTA Button */}
               <button
-                className="w-full py-4 px-6 rounded-full text-white font-medium transition-all hover:opacity-90 mt-auto"
+                className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-full text-white font-medium transition-all hover:opacity-90 mt-auto text-sm sm:text-base"
                 style={{
                   background: "#9220E1",
-                  fontFamily: "'Geist', sans-serif",
-                  fontSize: "16px",
-                  height:"3vw"
                 }}
               >
                 Automate your Workflows →
@@ -181,112 +147,79 @@ export function OurPackageSection() {
 
             {/* Right Card - All Features Covered (Business) */}
             <div 
-              className="bg-white w-full lg:w-[380px] flex-shrink-0 flex flex-col"
-              style={{
-                borderRadius: "24px",
-                border: "1.6px solid #E5E5E5",
-                padding: "32px",
-              }}
+              className="bg-white w-full lg:w-[380px] flex-shrink-0 flex flex-col rounded-2xl sm:rounded-3xl border border-gray-200 p-5 sm:p-6 md:p-8"
             >
               <h3 
-                className="text-black"
-                style={{
-                  fontFamily: "'Clash Grotesk Variable', sans-serif",
-                  fontWeight: 500,
-                  fontSize: "24px",
-                  lineHeight: "32px",
-                }}
+                className="text-black font-clash font-medium text-xl sm:text-2xl leading-tight"
               >
                 All Features Covered
               </h3>
 
-              <div className="w-full h-[1px] bg-black/20 mt-4 mb-6" />
+              <div className="w-full h-[1px] bg-black/20 mt-3 sm:mt-4 mb-4 sm:mb-6" />
 
-              {/* Features List - Blue ticks */}
-              <div className="space-y-4 flex-1">
+              {/* Features List */}
+              <div className="space-y-3 sm:space-y-4 flex-1">
                 {allFeaturesCovered.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3">
+                  <div key={index} className="flex items-center gap-2 sm:gap-3">
                     <Image
                       src="/check_circle_24dp_E3E3E3_FILL1_wght400_GRAD0_opsz24 1 (1).svg"
                       alt="check"
-                      width={22}
-                      height={22}
-                      className="flex-shrink-0"
+                      width={20}
+                      height={20}
+                      className="flex-shrink-0 w-5 h-5 sm:w-[22px] sm:h-[22px]"
                     />
-                    <span style={featureTextStyle}>
+                    <span className="text-black text-sm sm:text-base">
                       {feature}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="w-full h-[1px] bg-black/20 mt-6 mb-4" />
+              <div className="w-full h-[1px] bg-black/20 mt-4 sm:mt-6 mb-3 sm:mb-4" />
 
-              <p 
-                className="text-gray-500"
-                style={{ 
-                  fontFamily: "'Geist', sans-serif",
-                  fontSize: "14px",
-                }}
-              >
+              <p className="text-gray-500 text-xs sm:text-sm">
                 Connect with us for more details
               </p>
             </div>
           </div>
 
           {/* Second Row - For Branding */}
-          <div className="flex flex-col lg:flex-row gap-6 justify-center">
+          <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 justify-center">
             {/* Left Card - For Branding */}
             <div 
-              className="bg-white flex-1 max-w-[856px] flex flex-col"
-              style={{
-                borderRadius: "24px",
-                border: "1.6px solid #E5E5E5",
-                padding: "32px",
-              }}
+              className="bg-white flex-1 max-w-[856px] flex flex-col rounded-2xl sm:rounded-3xl border border-gray-200 p-5 sm:p-6 md:p-8"
             >
               {/* Header with logos */}
-              <div className="flex items-center gap-4 flex-wrap">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
                 <h3 
-                  className="text-black"
-                  style={{
-                    fontFamily: "'Clash Grotesk Variable', sans-serif",
-                    fontWeight: 500,
-                    fontSize: "40px",
-                    lineHeight: "48px",
-                  }}
+                  className="text-black font-clash font-medium text-2xl sm:text-3xl md:text-4xl leading-tight"
                 >
                   For Branding
                 </h3>
-                <div className="flex items-center ml-4">
+                <div className="flex items-center">
                   <Image
                     src="/logo2.png"
                     alt="Kajkarma"
                     width={280}
                     height={28}
-                    className="object-contain"
+                    className="object-contain w-[180px] sm:w-[220px] md:w-[280px]"
                   />
                 </div>
               </div>
 
-              <div className="w-full h-[1px] bg-black/20 my-4" />
+              <div className="w-full h-[1px] bg-black/20 my-3 sm:my-4" />
 
               {/* Price and Toggle - Green */}
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
                 <span 
-                  className="text-black"
-                  style={{
-                    fontFamily: "'Clash Grotesk Variable', sans-serif",
-                    fontWeight: 500,
-                    fontSize: "36px",
-                  }}
+                  className="text-black font-clash font-medium text-2xl sm:text-3xl md:text-4xl"
                 >
                   $999
                 </span>
                 
                 {/* Toggle - Green outline style */}
                 <div 
-                  className="flex items-center rounded-full p-[3px]"
+                  className="flex items-center rounded-full p-[3px] w-fit"
                   style={{
                     border: "1.5px solid #2AB24B",
                     background: "#fff",
@@ -294,24 +227,20 @@ export function OurPackageSection() {
                 >
                   <button
                     onClick={() => setBrandingPlan("basic")}
-                    className="px-5 py-1.5 rounded-full text-sm font-medium transition-all"
+                    className="px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all"
                     style={{
                       background: brandingPlan === "basic" ? "#2AB24B" : "transparent",
                       color: brandingPlan === "basic" ? "#fff" : "#333",
-                      fontFamily: "'Geist', sans-serif",
-                      fontSize: "14px",
                     }}
                   >
                     Basic
                   </button>
                   <button
                     onClick={() => setBrandingPlan("premium")}
-                    className="px-5 py-1.5 rounded-full text-sm font-medium transition-all"
+                    className="px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all"
                     style={{
                       background: brandingPlan === "premium" ? "#2AB24B" : "transparent",
                       color: brandingPlan === "premium" ? "#fff" : "#333",
-                      fontFamily: "'Geist', sans-serif",
-                      fontSize: "14px",
                     }}
                   >
                     Premium
@@ -320,33 +249,30 @@ export function OurPackageSection() {
               </div>
 
               {/* Features List - Green ticks */}
-              <div className="space-y-4 flex-1">
+              <div className="space-y-3 sm:space-y-4 flex-1">
                 {businessFeatures.map((feature, index) => (
-                  <div key={index} className="flex items-start gap-3">
+                  <div key={index} className="flex items-start gap-2 sm:gap-3">
                     <Image
                       src="/check_circle_24dp_E3E3E3_FILL1_wght400_GRAD0_opsz24 1.svg"
                       alt="check"
-                      width={22}
-                      height={22}
-                      className="mt-0.5 flex-shrink-0"
+                      width={20}
+                      height={20}
+                      className="mt-0.5 flex-shrink-0 w-5 h-5 sm:w-[22px] sm:h-[22px]"
                     />
-                    <span style={featureTextStyle}>
+                    <span className="text-black text-sm sm:text-base leading-relaxed">
                       {feature}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="w-full h-[1px] bg-black/20 my-4" />
+              <div className="w-full h-[1px] bg-black/20 my-3 sm:my-4" />
 
               {/* CTA Button - Green */}
               <button
-                className="w-full py-4 px-6 rounded-full text-white font-medium transition-all hover:opacity-90 mt-auto"
+                className="w-full py-3 sm:py-4 px-4 sm:px-6 rounded-full text-white font-medium transition-all hover:opacity-90 mt-auto text-sm sm:text-base"
                 style={{
                   background: "#2AB24B",
-                  fontFamily: "'Geist', sans-serif",
-                  fontSize: "16px",
-                  height:"3vw"
                 }}
               >
                 Automate your Workflows →
@@ -355,54 +281,37 @@ export function OurPackageSection() {
 
             {/* Right Card - All Features Covered (Branding) */}
             <div 
-              className="bg-white w-full lg:w-[380px] flex-shrink-0 flex flex-col"
-              style={{
-                borderRadius: "24px",
-                border: "1.6px solid #E5E5E5",
-                padding: "32px",
-              }}
+              className="bg-white w-full lg:w-[380px] flex-shrink-0 flex flex-col rounded-2xl sm:rounded-3xl border border-gray-200 p-5 sm:p-6 md:p-8"
             >
               <h3 
-                className="text-black"
-                style={{
-                  fontFamily: "'Clash Grotesk Variable', sans-serif",
-                  fontWeight: 500,
-                  fontSize: "24px",
-                  lineHeight: "32px",
-                }}
+                className="text-black font-clash font-medium text-xl sm:text-2xl leading-tight"
               >
                 All Features Covered
               </h3>
 
-              <div className="w-full h-[1px] bg-black/20 mt-4 mb-6" />
+              <div className="w-full h-[1px] bg-black/20 mt-3 sm:mt-4 mb-4 sm:mb-6" />
 
               {/* Features List - Green ticks */}
-              <div className="space-y-4 flex-1">
+              <div className="space-y-3 sm:space-y-4 flex-1">
                 {allFeaturesCovered.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3">
+                  <div key={index} className="flex items-center gap-2 sm:gap-3">
                     <Image
                       src="/check_circle_24dp_E3E3E3_FILL1_wght400_GRAD0_opsz24 1.svg"
                       alt="check"
-                      width={22}
-                      height={22}
-                      className="flex-shrink-0"
+                      width={20}
+                      height={20}
+                      className="flex-shrink-0 w-5 h-5 sm:w-[22px] sm:h-[22px]"
                     />
-                    <span style={featureTextStyle}>
+                    <span className="text-black text-sm sm:text-base">
                       {feature}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="w-full h-[1px] bg-black/20 mt-6 mb-4" />
+              <div className="w-full h-[1px] bg-black/20 mt-4 sm:mt-6 mb-3 sm:mb-4" />
 
-              <p 
-                className="text-gray-500"
-                style={{ 
-                  fontFamily: "'Geist', sans-serif",
-                  fontSize: "14px",
-                }}
-              >
+              <p className="text-gray-500 text-xs sm:text-sm">
                 7-day money-back guarantee
               </p>
             </div>

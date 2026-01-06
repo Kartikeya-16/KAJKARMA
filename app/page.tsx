@@ -35,9 +35,9 @@ export default function Home() {
       <TestimonialsSection />
       <ComparisonSection />
       <FAQSection />
-      {/* <OurPackageSection /> */}
+
       <AILampHero />
-      {/* <WeCraftSection /> */}
+
       <ContactSection />
       <FooterSection />
       

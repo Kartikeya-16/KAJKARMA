@@ -119,9 +119,9 @@ export function OutreachSuperpowers() {
   };
 
   return (
-    <section className="w-full py-8 sm:py-10 md:py-14 lg:py-20 bg-white">
+    <section className="w-full pt-4 pb-6 sm:py-10 md:py-14 lg:py-20 bg-white">
       <div className="container mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center mb-6 sm:mb-8 md:mb-10 lg:mb-14">
+        <div className="flex flex-col items-center text-center mb-3 sm:mb-8 md:mb-10 lg:mb-14">
           <div className="mb-2 sm:mb-3 md:mb-4">
             <div className="px-3 py-1 sm:px-4 sm:py-1.5 md:px-5 md:py-2 border border-gray-400 rounded-full inline-block">
               <span className="text-[10px] sm:text-xs md:text-sm font-medium text-gray-700">Outreach superpowers</span>
