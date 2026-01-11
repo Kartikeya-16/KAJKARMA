@@ -13,28 +13,52 @@ interface ServiceCard {
 
 const services: ServiceCard[] = [
   {
-    title: "Web & App Development",
-    subtitle: "Fast. Secure. Smart.",
-    image: "/page9 hero.png",
-    href: "/page9",
-  },
-  {
-    title: "Sales & Outreach Services",
-    subtitle: "Boost Conversions",
-    image: "/page10.png",
-    href: "/page10",
-  },
-  {
-    title: "Automation & AI Agents",
-    subtitle: "AI-Powered Efficiency",
+    title: "Solutions That Drive Growth",
+    subtitle: "Strategic Solutions",
     image: "/page7.png",
     href: "/page7",
   },
   {
+    title: "Automation for Your Business",
+    subtitle: "AI-Powered Efficiency",
+    image: "/page9.png",
+    href: "/page9",
+  },
+  {
+    title: "White Label Your Project",
+    subtitle: "Your Brand, Our Tech",
+    image: "/page10.png",
+    href: "/page10",
+  },
+  {
+    title: "Build Powerful Digital Products",
+    subtitle: "Fast. Secure. Smart.",
+    image: "/page11.png",
+    href: "/page11",
+  },
+  {
+    title: "Sales & Outreach Services",
+    subtitle: "Boost Conversions",
+    image: "/page12.png",
+    href: "/page12",
+  },
+  {
     title: "Marketing & Growth Solutions",
     subtitle: "Engage. Grow. Win.",
-    image: "/hero.png",
-    href: "/ai-demo",
+    image: "/page13.png",
+    href: "/page13",
+  },
+  {
+    title: "MVP & Product Development",
+    subtitle: "From Idea to Product",
+    image: "/page14.png",
+    href: "/page14",
+  },
+  {
+    title: "Insights That Drive Real Growth",
+    subtitle: "Learn & Scale",
+    image: "/page15.png",
+    href: "/page15",
   },
 ]
 
@@ -102,14 +126,14 @@ function ServiceCardItem({
     >
       {/* Service Image */}
       <div
-        className="relative flex-shrink-0 rounded-lg overflow-hidden bg-gray-100
-          w-[90px] h-[60px] sm:w-[100px] sm:h-[68px] lg:w-[130px] lg:h-[85px]"
+        className="relative flex-shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-purple-100 to-purple-50
+          w-[100px] h-[65px] sm:w-[110px] sm:h-[72px] lg:w-[150px] lg:h-[95px]"
       >
         <Image
           src={service.image}
           alt={service.title}
           fill
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="object-contain transition-transform duration-500 ease-out group-hover:scale-105"
         />
       </div>
 

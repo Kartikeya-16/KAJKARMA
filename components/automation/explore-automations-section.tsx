@@ -4,10 +4,10 @@ import { useState } from "react";
 import Image from "next/image";
 
 const automations = [
-  { id: 1, title: "AI Chatbot", image: "/ai.png" },
+  { id: 1, title: "AI Chatbot", image: "/robot.svg" },
   { id: 2, title: "Lead Generation", image: "/ai.png" },
   { id: 3, title: "Email Marketing", image: "/ai.png" },
-  { id: 4, title: "Website Development", image: "/ai.png" },
+  { id: 4, title: "Website Development", image: "/robot.svg" },
   { id: 5, title: "Analytics Dashboard", image: "/ai.png" },
   { id: 6, title: "Social Media", image: "/ai.png" },
   { id: 7, title: "CRM Integration", image: "/ai.png" },

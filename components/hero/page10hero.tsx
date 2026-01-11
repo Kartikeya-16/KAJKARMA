@@ -1,22 +1,30 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
+import { ReusableHero } from "@/components/hero/reusable-hero";
 
 export function Hero() {
   return (
-    <section className="relative w-full mt-4 sm:mt-6 md:mt-8 lg:mt-0 overflow-hidden font-sans">
-      {/* Background Image */}
-      <div className="relative w-full">
-        <Image
-          src="/page10.png"
-          alt="Hero Background"
-          width={1920}
-          height={800}
-          className="w-full h-auto object-contain"
-          priority
-          sizes="100vw"
-        />
-      </div>
-    </section>
+    <ReusableHero
+      title={
+        <>
+          White Label
+          <br />
+          Your Project
+        </>
+      }
+      description="Kajkarma blends design, development, and digital marketing to create solutions that grow your business and define your brand's identity."
+      backgroundImage="/hhero.jpg"
+      backgroundAlt="Digital Products Background"
+      titleStyles={{
+        fontSize: "155px",
+        lineHeight: "122px",
+        fontWeight: 500,
+        maxWidth: "900px",
+      }}
+      buttons={[
+        { text: "Book a Meeting", variant: "primary" },
+        { text: "Explore Services", variant: "outline" },
+      ]}
+    />
   );
 }

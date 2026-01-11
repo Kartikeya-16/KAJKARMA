@@ -38,6 +38,11 @@ type SearchModalProps = {
 export function SearchModal({ children, data }: SearchModalProps) {
     const [open, setOpen] = React.useState(false)
     const [query, setQuery] = React.useState("")
+    const [mounted, setMounted] = React.useState(false)
+
+    React.useEffect(() => {
+        setMounted(true)
+    }, [])
 
     React.useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -49,6 +54,10 @@ export function SearchModal({ children, data }: SearchModalProps) {
         window.addEventListener("keydown", handleKeyDown)
         return () => window.removeEventListener("keydown", handleKeyDown)
     }, [])
+
+    if (!mounted) {
+        return <>{children}</>
+    }
 
     return (
         <Modal open={open} onOpenChange={setOpen}>

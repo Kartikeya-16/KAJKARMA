@@ -13,13 +13,13 @@ const steps = [
     number: "2.",
     title: "We Plan the Automation",
     description: "We design the right workflows and automation strategy for your needs.",
-    image: "/steps/step-2.png",
+    image: "/Rectangle 5243 (6).svg",
   },
   {
     number: "3.",
     title: "Build, Test, and Go Live",
     description: "We build, test, and launch your automation quickly and smoothly.",
-    image: "/steps/step-3.png",
+    image: "/Rectangle 5243 (1).png",
   },
 ];
 

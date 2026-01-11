@@ -10,10 +10,11 @@ import { OutreachSuperpowers } from "@/components/outreach/outreach-superpowers"
 import { TestimonialsSection } from "@/components/testimonials/testimonials-section";
 import { ComparisonSection } from "@/components/comparison/comparison-section";
 import { FAQSection } from "@/components/faq/faq-section";
-import { ContactSection } from "@/components/contact/contact-section";
+// import { ContactSection } from "@/components/contact/contact-section";
 import { FooterSection } from "@/components/footer/footer-section";
 import { AILampHero } from "@/components/ai/ai-lamp-hero";
-
+import {HowItWorksSection} from "@/components/how-it-works/how-it-works-section"
+import {WhatIsWhiteLabel} from "./whatiswhitelabel"
 
 
 
@@ -23,11 +24,13 @@ export default function Home() {
       <Navbar />
   
       <Hero/>
+      <WhatIsWhiteLabel/>
+      <HowItWorksSection/>
       <WhatWeDoSection />
       <ComparisonSection />
-      <FAQSection />
+      {/* <FAQSection /> */}
       <AILampHero />
-      <ContactSection />
+      {/* <ContactSection /> */}
       <FooterSection />
       
     </main>

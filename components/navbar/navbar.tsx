@@ -149,9 +149,10 @@ export function Navbar() {
                             {mobileMenuOpen ? (
                                 <X className="size-5 text-black" strokeWidth={1.5} />
                             ) : (
-                                <div className="relative w-[17px] h-[11px]">
-                                    <span className="absolute left-0 top-0 w-full h-[1.5px] bg-black rounded-full" />
-                                    <span className="absolute left-0 bottom-0 w-full h-[1.5px] bg-black rounded-full" />
+                                <div className="relative w-[18px] h-[14px] flex flex-col justify-between">
+                                    <span className="w-full h-[2px] bg-black rounded-full" />
+                                    <span className="w-full h-[2px] bg-black rounded-full" />
+                                    <span className="w-full h-[2px] bg-black rounded-full" />
                                 </div>
                             )}
                         </button>

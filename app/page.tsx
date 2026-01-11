@@ -15,6 +15,8 @@ import { FooterSection } from "@/components/footer/footer-section";
 import { AILampHero } from "@/components/ai/ai-lamp-hero";
 import { WeCraftSection } from "@/components/we-craft/we-craft-section";
 import { OurPackageSection } from "@/components/package/our-package-section";
+import { HowItWorksSection } from "@/components/how-it-works/how-it-works-section";
+// import { BlogsSection } from "@/components/blogs/blogs-section";
 
 
 
@@ -35,10 +37,11 @@ export default function Home() {
       <TestimonialsSection />
       <ComparisonSection />
       <FAQSection />
-
+      {/* <HowItWorksSection /> */}
+      {/* <BlogsSection /> */}
       <AILampHero />
 
-      <ContactSection />
+      {/* <ContactSection /> */}
       <FooterSection />
       
     </main>

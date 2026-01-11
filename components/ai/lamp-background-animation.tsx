@@ -2,27 +2,27 @@
 
 import { useEffect, useState, useRef } from "react";
 
-// Faulty tube light flicker pattern - irregular timing like real tube lights
+// Faulty tube light flicker pattern
 const FLICKER_PATTERN = [
-  { opacity: 0.3, duration: 60 },   // Dim flash
-  { opacity: 0.8, duration: 40 },   // Quick bright
-  { opacity: 0.2, duration: 80 },   // Dim
-  { opacity: 1, duration: 50 },     // Full bright
-  { opacity: 0, duration: 120 },    // Off - longer pause
-  { opacity: 0.6, duration: 30 },   // Partial
-  { opacity: 1, duration: 45 },     // Bright
-  { opacity: 0.4, duration: 70 },   // Dim
-  { opacity: 0, duration: 90 },     // Off
-  { opacity: 0.7, duration: 35 },   // Partial bright
-  { opacity: 1, duration: 55 },     // Full
-  { opacity: 0.3, duration: 60 },   // Dim
-  { opacity: 0, duration: 150 },    // Longer off - struggling
-  { opacity: 0.5, duration: 40 },   // Half
-  { opacity: 1, duration: 60 },     // Bright
-  { opacity: 0.8, duration: 30 },   // Almost full
-  { opacity: 1, duration: 100 },    // Stable bright - settling
-  { opacity: 0.9, duration: 80 },   // Slight dip
-  { opacity: 1, duration: 0 },      // Final stable on
+  { opacity: 0.3, duration: 60 },
+  { opacity: 0.8, duration: 40 },
+  { opacity: 0.2, duration: 80 },
+  { opacity: 1, duration: 50 },
+  { opacity: 0, duration: 120 },
+  { opacity: 0.6, duration: 30 },
+  { opacity: 1, duration: 45 },
+  { opacity: 0.4, duration: 70 },
+  { opacity: 0, duration: 90 },
+  { opacity: 0.7, duration: 35 },
+  { opacity: 1, duration: 55 },
+  { opacity: 0.3, duration: 60 },
+  { opacity: 0, duration: 150 },
+  { opacity: 0.5, duration: 40 },
+  { opacity: 1, duration: 60 },
+  { opacity: 0.8, duration: 30 },
+  { opacity: 1, duration: 100 },
+  { opacity: 0.9, duration: 80 },
+  { opacity: 1, duration: 0 },
 ];
 
 export function LampBackgroundAnimation() {
@@ -32,13 +32,26 @@ export function LampBackgroundAnimation() {
   const [currentOpacity, setCurrentOpacity] = useState(0);
   const [isFullyVisible, setIsFullyVisible] = useState(false);
   const [hasFlickered, setHasFlickered] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
 
-  // Image URLs
   const imageUrls = [
     "https://www.qubetics.com/images/bg-anim1.svg",
     "https://www.qubetics.com/images/bg-anim2.svg",
     "/ai.png",
   ];
+
+  // Check for mobile and tablet
+  useEffect(() => {
+    const checkDevice = () => {
+      const width = window.innerWidth;
+      setIsMobile(width < 768);
+      setIsTablet(width >= 768 && width < 1024);
+    };
+    checkDevice();
+    window.addEventListener("resize", checkDevice);
+    return () => window.removeEventListener("resize", checkDevice);
+  }, []);
 
   // Preload all images on mount
   useEffect(() => {
@@ -71,48 +84,41 @@ export function LampBackgroundAnimation() {
     };
   }, []);
 
-  // Intersection Observer - trigger only when section is fully visible
+  // Intersection Observer
   useEffect(() => {
     if (!containerRef.current) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          // Check if at least 85% of the section is visible
-          if (entry.intersectionRatio >= 0.85) {
+          if (entry.intersectionRatio >= 0.5) {
             setIsFullyVisible(true);
           }
         });
       },
       {
-        threshold: [0.85, 0.9, 0.95, 1.0], // Multiple thresholds for accuracy
+        threshold: [0.5, 0.75, 1.0],
         rootMargin: "0px",
       }
     );
 
     observer.observe(containerRef.current);
-
-    return () => {
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
-  // Start flicker animation only when fully visible and images loaded
+  // Start flicker animation
   useEffect(() => {
     if (!imagesLoaded || !isFullyVisible || hasFlickered) return;
 
-    // Start tube light flicker when section is fully in view
     const flickerStartTimer = setTimeout(() => {
       setFlickerIndex(0);
       setHasFlickered(true);
     }, 200);
 
-    return () => {
-      clearTimeout(flickerStartTimer);
-    };
+    return () => clearTimeout(flickerStartTimer);
   }, [imagesLoaded, isFullyVisible, hasFlickered]);
 
-  // Faulty tube light flicker effect
+  // Flicker effect
   useEffect(() => {
     if (flickerIndex < 0 || flickerIndex >= FLICKER_PATTERN.length) return;
 
@@ -120,63 +126,91 @@ export function LampBackgroundAnimation() {
     setCurrentOpacity(step.opacity);
 
     if (step.duration > 0) {
-      // Add slight randomness to timing for more natural feel
       const randomDelay = step.duration + (Math.random() * 30 - 15);
-      
       const flickerTimer = setTimeout(() => {
         setFlickerIndex(prev => prev + 1);
       }, randomDelay);
-
       return () => clearTimeout(flickerTimer);
     }
   }, [flickerIndex]);
 
-  // Determine third image opacity (flicker effect only)
   const getThirdImageOpacity = () => {
-    // Before section is fully visible - show dim state
     if (!isFullyVisible && !hasFlickered) return 0.15;
-    // Before flicker starts - off
     if (flickerIndex < 0) return 0;
-    // After flicker - stable
     if (flickerIndex >= FLICKER_PATTERN.length) return 1;
     return currentOpacity;
   };
 
+  // Get margin for lamp (image 3)
+  const getMarginTop = () => {
+    if (isMobile) return '12%';
+    if (isTablet) return '0';
+    return '-8%';
+  };
+
+  // Get margin for effects (images 1 & 2)
+  const getEffectMarginTop = () => {
+    if (isMobile) return '12%';
+    if (isTablet) return '0';
+    return '-0.5%'; // Change this value for desktop effect position
+  };
+
   return (
-    <div ref={containerRef} className="lamp-bg-animation-container">
-      {/* Dark base background - prevents white flash */}
-      <div className="lamp-bg-base" />
+    <div ref={containerRef} className="relative w-full min-h-[280px] sm:min-h-[320px] md:min-h-[400px] lg:min-h-0" style={{ maxHeight: '32vw', overflow: 'hidden' }}>
+      {/* Base layer - this image determines the container height */}
+      <img
+        src={imageUrls[2]}
+        alt=""
+        className="w-full h-auto object-contain invisible"
+        style={{ marginTop: getMarginTop() }}
+      />
       
-      {/* Layer 1 - Dark state - always visible */}
+      {/* Layer 1 - Effect base */}
       <div
-        className="lamp-bg-layer"
+        className="absolute inset-0"
         style={{
-          backgroundImage: `url('${imageUrls[0]}')`,
           opacity: imagesLoaded ? 1 : 0,
-          zIndex: 1,
         }}
-      />
+      >
+        <img
+          src={imageUrls[0]}
+          alt=""
+          className="w-full h-auto object-contain"
+          style={{ marginTop: getEffectMarginTop() }}
+        />
+      </div>
 
-      {/* Layer 2 - Mid glow - always visible */}
+      {/* Layer 2 - Effect glow */}
       <div
-        className="lamp-bg-layer"
+        className="absolute inset-0"
         style={{
-          backgroundImage: `url('${imageUrls[1]}')`,
           opacity: imagesLoaded ? 1 : 0,
-          zIndex: 2,
         }}
-      />
+      >
+        <img
+          src={imageUrls[1]}
+          alt=""
+          className="w-full h-auto object-contain"
+          style={{ marginTop: getEffectMarginTop() }}
+        />
+      </div>
 
-      {/* Layer 3 - Full glow with tube light flicker only */}
+      {/* Layer 3 - Lamp with flicker */}
       <div
-        className="lamp-bg-layer"
+        className="absolute inset-0"
         style={{
-          backgroundImage: `url('${imageUrls[2]}')`,
           opacity: getThirdImageOpacity(),
-          zIndex: 3,
           transition: !hasFlickered ? 'opacity 0.3s ease' : undefined,
         }}
-      />
+      >
+        <img
+          src={imageUrls[2]}
+          alt=""
+          className="w-full h-auto object-contain"
+          style={{ marginTop: getMarginTop() }}
+        />
+      </div>
     </div>
   );
 }
+
