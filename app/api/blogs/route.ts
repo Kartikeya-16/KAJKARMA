@@ -10,11 +10,13 @@ function urlFor(source: any) {
 
 export async function GET() {
   try {
-    const query = `*[_type == "blog"] | order(publishedAt desc)[0...5] {
+    const query = `*[_type == "blog"] | order(coalesce(publishedAt, _createdAt) desc)[0...5] {
       _id,
       title,
       slug,
       image,
+      publishedAt,
+      _createdAt,
       category->{
         title
       }
