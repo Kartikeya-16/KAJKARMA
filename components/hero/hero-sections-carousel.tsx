@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { WhiteLabelHero } from './white-label-hero';
 import { AIAutomationHero } from './ai-automation-hero';
 import { WhatsAppAutomationHero } from './whatsapp-automation-hero';
@@ -12,8 +13,28 @@ const heroSlides = [
   { id: 2, component: WhatsAppAutomationHero },
 ];
 
+// Preload all hero images
+const preloadImages = ['/heero.svg', '/robott.svg', '/whatsappp.svg'];
+
 export function HeroSectionsCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [imagesLoaded, setImagesLoaded] = useState(false);
+
+  useEffect(() => {
+    // Preload all images on mount
+    const imagePromises = preloadImages.map((src) => {
+      return new Promise((resolve) => {
+        const img = new window.Image();
+        img.src = src;
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    });
+
+    Promise.all(imagePromises).then(() => {
+      setImagesLoaded(true);
+    });
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -28,6 +49,20 @@ export function HeroSectionsCarousel() {
 
   return (
     <>
+      {/* Hidden preload images */}
+      <div className="hidden">
+        {preloadImages.map((src, index) => (
+          <Image
+            key={index}
+            src={src}
+            alt=""
+            width={1}
+            height={1}
+            priority
+          />
+        ))}
+      </div>
+
       <EvaluationBanner currentSlide={currentSlide} />
       <div className="relative w-full">
         {/* Carousel Slides */}
