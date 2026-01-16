@@ -1,4 +1,4 @@
-import { Navbar } from "@/components/navbar/navbar";
+import { NavbarWrapper } from "@/components/navbar/navbar-wrapper";
 import { HeroCarousel } from "@/components/hero/hero-carousel";
 import { WhatWeDoSection } from "@/components/what-we-do/what-we-do-section";
 import { WhatAutomationSection } from "@/components/automation/what-automation-section";
@@ -24,7 +24,7 @@ import { HowItWorksSection } from "@/components/how-it-works/how-it-works-sectio
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col bg-white">
-      <Navbar />
+      <NavbarWrapper />
   
       <HeroCarousel />
       {/* <WhatWeDoSection />

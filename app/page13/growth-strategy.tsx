@@ -30,7 +30,7 @@ const steps = [
 const getResponsivePositions = () => ({
   circles: [
     { top: "25%", left: "2%" },
-    { top: "10%", left: "32%" },
+    { top: "2%", left: "32%" },
     { top: "30%", left: "66%" },
     { top: "64%", left: "88%" },
   ],

@@ -2,63 +2,51 @@
 
 import React from "react"
 import Image from "next/image"
-import { ArrowRight } from "lucide-react"
 
-interface ServiceCard {
-  title: string
-  subtitle: string
-  image: string
+interface QuickLink {
+  label: string
   href: string
+  image?: string
 }
 
-const services: ServiceCard[] = [
+interface ServiceColumn {
+  title: string
+  links: QuickLink[]
+  isBold?: boolean
+}
+
+const serviceColumns: ServiceColumn[] = [
   {
-    title: "Solutions That Drive Growth",
-    subtitle: "Strategic Solutions",
-    image: "/page7.png",
-    href: "/page7",
+    title: "Explore Services",
+    isBold: true,
+    links: [
+      { label: "Strategic Solutions", href: "/page7", image: "/page7.png" },
+      { label: "AI Automation", href: "/page9", image: "/page9.png" },
+      { label: "White Label", href: "/page10", image: "/page10.png" },
+      { label: "Digital Products", href: "/page11", image: "/page11.png" },
+      { label: "MVP Development", href: "/page14", image: "/page14.png" },
+    ],
   },
   {
-    title: "Automation for Your Business",
-    subtitle: "AI-Powered Efficiency",
-    image: "/page9.png",
-    href: "/page9",
+    title: "Growth & Marketing",
+    isBold: true,
+    links: [
+      { label: "Sales & Outreach", href: "/page12", image: "/page12.png" },
+      { label: "Marketing Solutions", href: "/page13", image: "/page13.png" },
+      { label: "Lead Generation", href: "#", image: "/page15.png" },
+      { label: "Brand Strategy", href: "#", image: "/page7.png" },
+    ],
   },
   {
-    title: "White Label Your Project",
-    subtitle: "Your Brand, Our Tech",
-    image: "/page10.png",
-    href: "/page10",
-  },
-  {
-    title: "Build Powerful Digital Products",
-    subtitle: "Fast. Secure. Smart.",
-    image: "/page11.png",
-    href: "/page11",
-  },
-  {
-    title: "Sales & Outreach Services",
-    subtitle: "Boost Conversions",
-    image: "/page12.png",
-    href: "/page12",
-  },
-  {
-    title: "Marketing & Growth Solutions",
-    subtitle: "Engage. Grow. Win.",
-    image: "/page13.png",
-    href: "/page13",
-  },
-  {
-    title: "MVP & Product Development",
-    subtitle: "From Idea to Product",
-    image: "/page14.png",
-    href: "/page14",
-  },
-  {
-    title: "Insights That Drive Real Growth",
-    subtitle: "Learn & Scale",
-    image: "/page15.png",
-    href: "/page15",
+    title: "Quick Links",
+    isBold: false,
+    links: [
+      { label: "Case Studies", href: "#" },
+      { label: "Blog & Insights", href: "/blog" },
+      { label: "Documentation", href: "#" },
+      { label: "Support", href: "#" },
+      { label: "Contact Sales", href: "#" },
+    ],
   },
 ]
 
@@ -67,115 +55,102 @@ interface ServicesDropdownProps {
 }
 
 export function ServicesDropdown({ isOpen }: ServicesDropdownProps) {
-  return (
-    <div className="w-full bg-white lg:border-b lg:border-gray-100/80 lg:shadow-2xl lg:shadow-black/[0.08]">
-      <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
-        {/* Services Header */}
-        <h3
-          className="font-geist font-normal text-[12px] sm:text-[13px] lg:text-[14px] leading-[125%] tracking-[0.5px] uppercase mb-4 lg:mb-6 text-[#86868b]"
-          style={{
-            opacity: isOpen ? 1 : 0,
-            transform: isOpen ? 'translateY(0)' : 'translateY(-10px)',
-            transition: 'opacity 400ms ease 100ms, transform 400ms ease 100ms',
-          }}
-        >
-          Services
-        </h3>
+  const defaultImage = "/page7.png"
+  const [hoveredImage, setHoveredImage] = React.useState<string | null>(null)
+  const [activeImage, setActiveImage] = React.useState<string>(defaultImage)
 
-        {/* Services Grid - 1 col mobile, 2 cols desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
-          {services.map((service, index) => (
-            <ServiceCardItem 
-              key={index} 
-              service={service} 
-              index={index} 
-              isOpen={isOpen}
-            />
-          ))}
+  const handleMouseEnter = (image?: string) => {
+    if (image) {
+      setHoveredImage(image)
+      setActiveImage(image)
+    }
+  }
+
+  const handleMouseLeave = () => {
+    setHoveredImage(null)
+  }
+
+  return (
+    <div className="w-full bg-white lg:border-b lg:border-gray-200/60">
+      <div className="mx-auto max-w-[980px] px-6 py-8 lg:py-10">
+        <div className="flex">
+          {/* Left Preview Area */}
+          <div 
+            className="hidden lg:block w-[200px] flex-shrink-0 pr-10 border-r border-gray-200/60"
+            style={{
+              opacity: isOpen ? 1 : 0,
+              transition: 'opacity 400ms ease 100ms',
+            }}
+          >
+            <div className="sticky top-0">
+              <div 
+                className="w-[160px] h-[110px] rounded-xl overflow-hidden bg-[#f5f5f7]"
+                style={{
+                  opacity: hoveredImage ? 1 : 0.4,
+                  transform: hoveredImage ? 'scale(1)' : 'scale(0.98)',
+                  transition: 'opacity 250ms ease, transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+                }}
+              >
+                {activeImage && (
+                  <Image
+                    src={activeImage}
+                    alt="Preview"
+                    width={160}
+                    height={110}
+                    className="w-full h-full object-contain"
+                  />
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Links Area */}
+          <div className="flex-1 lg:pl-10">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+              {serviceColumns.map((column, colIndex) => (
+                <div 
+                  key={column.title}
+                  style={{
+                    opacity: isOpen ? 1 : 0,
+                    transform: isOpen ? 'translateY(0)' : 'translateY(-8px)',
+                    transition: `opacity 350ms ease ${100 + colIndex * 60}ms, transform 350ms ease ${100 + colIndex * 60}ms`,
+                  }}
+                >
+                  <h3 className="text-[11px] font-medium text-[#6e6e73] tracking-[0.8px] uppercase mb-3">
+                    {column.title}
+                  </h3>
+
+                  <ul className="space-y-1">
+                    {column.links.map((link, linkIndex) => (
+                      <li 
+                        key={link.label}
+                        style={{
+                          opacity: isOpen ? 1 : 0,
+                          transform: isOpen ? 'translateY(0)' : 'translateY(-4px)',
+                          transition: `opacity 280ms ease ${140 + colIndex * 60 + linkIndex * 25}ms, transform 280ms ease ${140 + colIndex * 60 + linkIndex * 25}ms`,
+                        }}
+                      >
+                        <a
+                          href={link.href}
+                          className={`block py-1 text-[#1d1d1f] transition-all duration-150 hover:text-[#6F5CF3] ${
+                            column.isBold 
+                              ? 'text-[15px] font-medium' 
+                              : 'text-[12px] font-normal'
+                          }`}
+                          onMouseEnter={() => handleMouseEnter(link.image)}
+                          onMouseLeave={handleMouseLeave}
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  )
-}
-
-function ServiceCardItem({ 
-  service, 
-  index, 
-  isOpen 
-}: { 
-  service: ServiceCard
-  index: number
-  isOpen: boolean
-}) {
-  const delay = 50 + (index * 30)
-  
-  return (
-    <a
-      href={service.href}
-      className="group flex items-center gap-4 lg:gap-5 p-3.5 lg:p-4 rounded-xl lg:rounded-[14px]
-        bg-transparent lg:bg-[#f5f5f7]/50 border-0 lg:border lg:border-gray-200/60
-        hover:bg-[#f5f5f7] lg:hover:bg-[#f0f0f2] lg:hover:border-gray-300/60
-        active:bg-[#e8e8ed] lg:active:scale-[0.995]
-        transition-all duration-200 lg:duration-200"
-      style={{
-        opacity: isOpen ? 1 : 0,
-        transform: isOpen ? 'translateY(0)' : 'translateY(12px)',
-        transition: `opacity 400ms ease ${delay}ms, transform 400ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, 
-          background 200ms ease, border-color 200ms ease`,
-      }}
-    >
-      {/* Service Image */}
-      <div
-        className="relative flex-shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-purple-100 to-purple-50
-          w-[100px] h-[65px] sm:w-[110px] sm:h-[72px] lg:w-[150px] lg:h-[95px]"
-      >
-        <Image
-          src={service.image}
-          alt={service.title}
-          fill
-          className="object-contain transition-transform duration-500 ease-out group-hover:scale-105"
-        />
-      </div>
-
-      {/* Service Content */}
-      <div className="flex flex-col justify-center flex-1 min-w-0 py-1">
-        {/* Service Title */}
-        <h4 
-          className="font-geist font-medium text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.3] tracking-[-0.01em] text-[#1d1d1f]
-            transition-colors duration-200 ease-out group-hover:text-[#6F5CF3]"
-        >
-          {service.title}
-        </h4>
-
-        {/* Service Subtitle */}
-        <p 
-          className="font-geist font-normal text-[13px] lg:text-[14px] leading-[1.3] mt-1 text-[#86868b]
-            transition-colors duration-200 ease-out group-hover:text-[#6e6e73]"
-        >
-          {service.subtitle}
-        </p>
-
-        {/* View Services - Desktop only */}
-        <div className="hidden lg:flex items-center mt-2">
-          <span 
-            className="font-inter font-medium text-[12px] leading-[100%] text-[#6F5CF3]/70
-              transition-all duration-200 ease-out group-hover:text-[#6F5CF3]"
-          >
-            View Services
-          </span>
-          <ArrowRight 
-            className="w-3.5 h-3.5 ml-1 text-[#6F5CF3]/50
-              transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]
-              group-hover:text-[#6F5CF3] group-hover:translate-x-1" 
-          />
-        </div>
-      </div>
-
-      {/* Mobile Arrow */}
-      <ArrowRight 
-        className="lg:hidden w-4 h-4 text-[#86868b] flex-shrink-0
-          transition-all duration-200 group-hover:text-[#6F5CF3] group-hover:translate-x-0.5" 
-      />
-    </a>
   )
 }

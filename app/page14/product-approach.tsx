@@ -29,10 +29,10 @@ const steps = [
 // Responsive positions using vw/vh units and percentages
 const getResponsivePositions = () => ({
   circles: [
-    { top: "25%", left: "7%" },
+    { top: "20%", left: "7%" },
     { top: "39%", left: "32%" },
-    { top: "34%", left: "61%" },
-    { top: "-13%", left: "86%" },
+    { top: "27%", left: "61%" },
+    { top: "-24%", left: "86%" },
   ],
   textOffsets: [
     { top: "clamp(100px, 12vw, 160px)", left: "0" },

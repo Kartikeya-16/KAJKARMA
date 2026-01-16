@@ -43,7 +43,7 @@ const getResponsivePositions = () => ({
     { top: "clamp(100px, 12vw, 160px)", left: "0" },
     { top: "224px", left: "0" },
     { top: "clamp(-260px, -28vw, -380px)", left: "0" },
-    { top: "clamp(100px, 12vw, 160px)", left: "0" },
+    { top: "clamp(90px, 11vw, 140px)", left: "0" },
     { top: "clamp(-220px, -24vw, -320px)", left: "0" },
   ],
 });

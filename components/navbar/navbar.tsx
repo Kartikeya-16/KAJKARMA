@@ -6,29 +6,40 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { CommandItem, SearchModal } from "@/components/ui/search-modal"
 import { ServicesDropdown } from "./services-dropdown"
+import { ResourcesDropdown, BlogItem } from "./resources-dropdown"
 
 import Image from "next/image"
 
-export function Navbar() {
+interface NavbarProps {
+    blogs?: BlogItem[]
+}
+
+export function Navbar({ blogs = [] }: NavbarProps) {
     const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
     const [servicesOpen, setServicesOpen] = React.useState(false)
+    const [resourcesOpen, setResourcesOpen] = React.useState(false)
     const [mobileServicesOpen, setMobileServicesOpen] = React.useState(false)
+    const [mobileResourcesOpen, setMobileResourcesOpen] = React.useState(false)
     const [isAnimating, setIsAnimating] = React.useState(false)
+    const [isResourcesAnimating, setIsResourcesAnimating] = React.useState(false)
     const servicesTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
+    const resourcesTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
 
     const links = [
         { label: "Home", href: "/" },
         { label: "About Us", href: "#" },
         { label: "Our Services", href: "#", hasDropdown: true, isServices: true },
-        { label: "Automations", href: "#", hasDropdown: true },
-        { label: "Resources", href: "#", hasDropdown: true },
-        { label: "Products", href: "#", hasDropdown: true },
-        { label: "Contact Us", href: "#" },
+        { label: "Resources", href: "#", hasDropdown: true, isResources: true },
     ]
 
     const handleServicesMouseEnter = () => {
         if (servicesTimeoutRef.current) {
             clearTimeout(servicesTimeoutRef.current)
+        }
+        // Close resources if open
+        if (resourcesOpen) {
+            setResourcesOpen(false)
+            setTimeout(() => setIsResourcesAnimating(false), 500)
         }
         setIsAnimating(true)
         setServicesOpen(true)
@@ -41,9 +52,38 @@ export function Navbar() {
         }, 250)
     }
 
+    const handleResourcesMouseEnter = () => {
+        if (resourcesTimeoutRef.current) {
+            clearTimeout(resourcesTimeoutRef.current)
+        }
+        // Close services if open
+        if (servicesOpen) {
+            setServicesOpen(false)
+            setTimeout(() => setIsAnimating(false), 500)
+        }
+        setIsResourcesAnimating(true)
+        setResourcesOpen(true)
+    }
+
+    const handleResourcesMouseLeave = () => {
+        resourcesTimeoutRef.current = setTimeout(() => {
+            setResourcesOpen(false)
+            setTimeout(() => setIsResourcesAnimating(false), 500)
+        }, 250)
+    }
+
     const handleBackdropClick = () => {
         setServicesOpen(false)
-        setTimeout(() => setIsAnimating(false), 500)
+        setResourcesOpen(false)
+        setTimeout(() => {
+            setIsAnimating(false)
+            setIsResourcesAnimating(false)
+        }, 500)
+    }
+
+    const handleHeaderMouseLeave = () => {
+        handleServicesMouseLeave()
+        handleResourcesMouseLeave()
     }
 
     const toggleMobileMenu = () => {
@@ -77,11 +117,11 @@ export function Navbar() {
                 className={cn(
                     "sticky top-0 z-50 w-full bg-white",
                 )}
-                onMouseLeave={handleServicesMouseLeave}
+                onMouseLeave={handleHeaderMouseLeave}
             >
                 {/* Main Navbar */}
                 <nav className={cn(
-                    "mx-auto flex h-12 sm:h-14 md:h-[60px] lg:h-[65px] w-full max-w-[1298px] items-center justify-between lg:justify-center lg:gap-8 px-5 sm:px-6 lg:px-0",
+                    "mx-auto flex h-12 sm:h-14 md:h-[60px] lg:h-[65px] w-full max-w-[1298px] items-center justify-between lg:justify-center lg:gap-8 px-5 sm:px-6 lg:px-8 xl:px-10",
                     mobileMenuOpen ? "" : "border-b border-gray-200/60"
                 )}>
                     {/* Logo Section */}
@@ -95,14 +135,20 @@ export function Navbar() {
                             <div
                                 key={link.label}
                                 className="relative"
-                                onMouseEnter={link.isServices ? handleServicesMouseEnter : undefined}
+                                onMouseEnter={
+                                    link.isServices 
+                                        ? handleServicesMouseEnter 
+                                        : link.isResources 
+                                            ? handleResourcesMouseEnter 
+                                            : undefined
+                                }
                             >
                                 <a
                                     className={cn(
                                         "text-[14px] font-medium transition-all duration-300 flex items-center gap-1",
                                         "leading-[100%] tracking-[0%]",
                                         "font-sans",
-                                        link.isServices && servicesOpen 
+                                        (link.isServices && servicesOpen) || (link.isResources && resourcesOpen)
                                             ? "text-[#6F5CF3]" 
                                             : "text-black hover:text-[#6F5CF3]"
                                     )}
@@ -113,7 +159,7 @@ export function Navbar() {
                                         <ChevronDown 
                                             className={cn(
                                                 "h-3.5 w-3.5 stroke-[2.5] transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
-                                                link.isServices && servicesOpen 
+                                                (link.isServices && servicesOpen) || (link.isResources && resourcesOpen)
                                                     ? "rotate-180 text-[#6F5CF3]" 
                                                     : "text-black/70"
                                             )} 
@@ -124,11 +170,19 @@ export function Navbar() {
                         ))}
                     </div>
 
-                    {/* Right Side - Search & Mobile Menu Toggle */}
+                    {/* Right Side - Contact Button, Search & Mobile Menu Toggle */}
                     <div className="flex items-center gap-2 z-50">
+                        {/* Contact Us Button - Desktop only */}
+                        <a
+                            href="/contact"
+                            className="hidden lg:flex items-center justify-center px-5 py-2 bg-black text-white text-[14px] font-medium rounded-full hover:bg-black/90 transition-colors"
+                        >
+                            Contact Us
+                        </a>
+
                         {/* Search - hide on mobile when menu is open */}
                         <div className={cn(mobileMenuOpen && "lg:block hidden")}>
-                            <SearchModal data={blogs}>
+                            <SearchModal data={searchItems}>
                                 <Button
                                     variant="ghost"
                                     size="icon"
@@ -181,6 +235,29 @@ export function Navbar() {
                         <ServicesDropdown isOpen={servicesOpen} />
                     </div>
                 </div>
+
+                {/* Desktop Resources Dropdown */}
+                <div 
+                    className={cn(
+                        "absolute left-0 right-0 top-full z-50 hidden lg:block overflow-hidden",
+                    )}
+                    onMouseEnter={handleResourcesMouseEnter}
+                    style={{
+                        height: isResourcesAnimating || resourcesOpen ? 'auto' : '0',
+                    }}
+                >
+                    <div 
+                        style={{
+                            transform: resourcesOpen ? 'translateY(0%)' : 'translateY(-100%)',
+                            opacity: resourcesOpen ? 1 : 0,
+                            transition: resourcesOpen 
+                                ? 'transform 700ms cubic-bezier(0.33, 1, 0.68, 1), opacity 500ms ease-out'
+                                : 'transform 600ms cubic-bezier(0.32, 0, 0.67, 0), opacity 400ms ease-in',
+                        }}
+                    >
+                        <ResourcesDropdown isOpen={resourcesOpen} blogs={blogs} />
+                    </div>
+                </div>
             </header>
 
             {/* Desktop Backdrop */}
@@ -190,13 +267,13 @@ export function Navbar() {
                 )}
                 style={{ 
                     top: "65px",
-                    background: servicesOpen ? "rgba(10, 14, 49, 0.12)" : "rgba(10, 14, 49, 0)",
-                    backdropFilter: servicesOpen ? "blur(12px)" : "blur(0px)",
-                    WebkitBackdropFilter: servicesOpen ? "blur(12px)" : "blur(0px)",
-                    opacity: servicesOpen ? 1 : 0,
-                    visibility: servicesOpen || isAnimating ? 'visible' : 'hidden',
-                    pointerEvents: servicesOpen ? 'auto' : 'none',
-                    transition: servicesOpen 
+                    background: (servicesOpen || resourcesOpen) ? "rgba(10, 14, 49, 0.12)" : "rgba(10, 14, 49, 0)",
+                    backdropFilter: (servicesOpen || resourcesOpen) ? "blur(12px)" : "blur(0px)",
+                    WebkitBackdropFilter: (servicesOpen || resourcesOpen) ? "blur(12px)" : "blur(0px)",
+                    opacity: (servicesOpen || resourcesOpen) ? 1 : 0,
+                    visibility: (servicesOpen || resourcesOpen || isAnimating || isResourcesAnimating) ? 'visible' : 'hidden',
+                    pointerEvents: (servicesOpen || resourcesOpen) ? 'auto' : 'none',
+                    transition: (servicesOpen || resourcesOpen) 
                         ? 'background 600ms ease-out, backdrop-filter 600ms ease-out, opacity 600ms ease-out'
                         : 'background 500ms ease-in, backdrop-filter 500ms ease-in, opacity 500ms ease-in',
                 }}
@@ -262,6 +339,36 @@ export function Navbar() {
                                         {/* Divider */}
                                         <div className="mx-5 border-b border-gray-200/80" />
                                     </>
+                                ) : link.isResources ? (
+                                    <>
+                                        <button
+                                            onClick={() => setMobileResourcesOpen(!mobileResourcesOpen)}
+                                            className="w-full flex items-center justify-between px-5 py-[14px] text-[17px] font-normal text-[#1d1d1f] active:bg-gray-100/60 transition-colors"
+                                        >
+                                            <span className="tracking-[-0.01em]">{link.label}</span>
+                                            <ChevronRight 
+                                                className={cn(
+                                                    "h-[18px] w-[18px] stroke-[1.5] text-[#86868b] transition-transform duration-300",
+                                                    mobileResourcesOpen && "rotate-90"
+                                                )} 
+                                            />
+                                        </button>
+                                        
+                                        {/* Resources Submenu */}
+                                        <div 
+                                            className="overflow-hidden bg-[#f5f5f7]"
+                                            style={{
+                                                maxHeight: mobileResourcesOpen ? '2000px' : '0',
+                                                opacity: mobileResourcesOpen ? 1 : 0,
+                                                transition: 'max-height 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease',
+                                            }}
+                                        >
+                                            <ResourcesDropdown isOpen={mobileResourcesOpen} blogs={blogs} />
+                                        </div>
+                                        
+                                        {/* Divider */}
+                                        <div className="mx-5 border-b border-gray-200/80" />
+                                    </>
                                 ) : (
                                     <>
                                         <a
@@ -291,7 +398,7 @@ export function Navbar() {
     )
 }
 
-const blogs: CommandItem[] = [
+const searchItems: CommandItem[] = [
     {
         id: "blog-1",
         title: "The Future of Web Dev",
