@@ -9,13 +9,36 @@ interface EvaluationBannerProps {
 export function EvaluationBanner({ currentSlide = 0 }: EvaluationBannerProps) {
     const isWhatsAppSlide = currentSlide === 2;
     
+    const getBannerContent = () => {
+      if (currentSlide === 0) {
+        return {
+          text: "Looking for a White Label Partner?",
+          href: "/contact"
+        };
+      } else if (currentSlide === 1) {
+        return {
+          text: "Get Your Website Evaluated →",
+          href: "/contact"
+        };
+      } else {
+        return {
+          text: "whatsapp",
+          href: "https://wa.me/918461452466"
+        };
+      }
+    };
+
+    const content = getBannerContent();
+    
     return (
         <div 
             className="w-full py-2 sm:py-3 px-3 sm:px-4 text-center transition-colors duration-500" 
             style={{ backgroundColor: isWhatsAppSlide ? "#3EA15F" : "#7921CF" }}
         >
             <a 
-                href="#" 
+                href={content.href}
+                target={isWhatsAppSlide ? "_blank" : undefined}
+                rel={isWhatsAppSlide ? "noopener noreferrer" : undefined}
                 className="inline-flex items-center gap-1.5 sm:gap-2 text-white text-xs sm:text-sm md:text-base font-medium hover:opacity-90 transition-opacity"
             >
                 <span className={isWhatsAppSlide ? "animate-fade-in" : ""}>
@@ -28,7 +51,7 @@ export function EvaluationBanner({ currentSlide = 0 }: EvaluationBannerProps) {
                             Automated Today →
                         </>
                     ) : (
-                        "Get Your Website Evaluated →"
+                        <>{content.text}</>
                     )}
                 </span>
             </a>
