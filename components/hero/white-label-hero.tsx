@@ -19,13 +19,18 @@ export function WhiteLabelHero() {
 
   return (
     <section 
-      className="relative w-full overflow-hidden" 
+      className="relative w-full overflow-hidden bg-white" 
       style={{ 
         aspectRatio: '1400 / 583',
       }}
     >
       {/* Background Image */}
-      <div className="absolute inset-0 z-0 flex items-center justify-center" style={{ padding: '0 2%' }}>
+      <div 
+        className="absolute inset-0 z-0 flex items-center justify-center" 
+        style={{ 
+          padding: '0 2%',
+        }}
+      >
         <Image
           src="/heero.svg"
           alt="Background"

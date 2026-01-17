@@ -24,6 +24,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Preload hero images for faster loading */}
+        <link rel="preload" href="/heero.svg" as="image" />
+        <link rel="preload" href="/robott.svg" as="image" />
+        <link rel="preload" href="/whatsappp.svg" as="image" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
