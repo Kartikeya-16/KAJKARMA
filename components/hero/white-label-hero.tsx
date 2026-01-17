@@ -38,6 +38,8 @@ export function WhiteLabelHero() {
           height={583}
           className="w-full h-full object-contain"
           priority
+          quality={100}
+          unoptimized
         />
       </div>
 

@@ -20,6 +20,8 @@ export function AIAutomationHero() {
           fill
           className="object-cover object-right"
           priority
+          quality={100}
+          unoptimized
         />
         
         {/* Content Overlay */}
