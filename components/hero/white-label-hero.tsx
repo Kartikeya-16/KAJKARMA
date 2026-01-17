@@ -31,15 +31,11 @@ export function WhiteLabelHero() {
           padding: '0 2%',
         }}
       >
-        <Image
+        <img
           src="/heero.svg"
           alt="Background"
-          width={1400}
-          height={583}
           className="w-full h-full object-contain"
-          priority
-          quality={100}
-          unoptimized
+          style={{ objectFit: 'contain' }}
         />
       </div>
 

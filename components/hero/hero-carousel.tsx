@@ -24,7 +24,7 @@ export function HeroCarousel() {
     <>
       <EvaluationBanner currentSlide={currentSlide} />
       <div className="relative w-full bg-white z-10">
-        {/* Carousel Slides */}
+        {/* Carousel Slides - No Navigation Dots */}
         <div className="relative w-full overflow-hidden">
           {bannerImages.map((src, index) => (
             <div
@@ -45,8 +45,6 @@ export function HeroCarousel() {
             </div>
           ))}
         </div>
-
-
       </div>
     </>
   );

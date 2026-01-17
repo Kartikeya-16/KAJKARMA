@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export function WhatsAppAutomationHero() {
@@ -14,14 +13,11 @@ export function WhatsAppAutomationHero() {
     <section className="relative w-full overflow-hidden bg-[#FAFAFA]">
       {/* Background Image */}
       <div className="relative w-full" style={{ aspectRatio: '1440 / 550' }}>
-        <Image
+        <img
           src="/whatsappp.svg"
           alt="WhatsApp Automation Background"
-          fill
-          className="object-cover object-right"
-          priority
-          quality={100}
-          unoptimized
+          className="absolute inset-0 w-full h-full object-cover object-right"
+          style={{ objectFit: 'cover', objectPosition: 'right' }}
         />
         
         {/* Content Overlay */}

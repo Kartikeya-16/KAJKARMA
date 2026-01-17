@@ -35,10 +35,6 @@ export function HeroSectionsCarousel() {
     return () => clearInterval(timer);
   }, []);
 
-  const goToSlide = (index: number) => {
-    setCurrentSlide(index);
-  };
-
   return (
     <>
       <EvaluationBanner currentSlide={currentSlide} />
@@ -58,22 +54,6 @@ export function HeroSectionsCarousel() {
               </div>
             );
           })}
-        </div>
-
-        {/* Dots Navigation */}
-        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex items-center gap-2 z-20">
-          {heroSlides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => goToSlide(index)}
-              className={`rounded-full transition-all duration-300 ${
-                currentSlide === index 
-                  ? 'bg-white w-8 h-2' 
-                  : 'bg-white/50 w-2 h-2 hover:bg-white/70'
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
         </div>
       </div>
     </>
