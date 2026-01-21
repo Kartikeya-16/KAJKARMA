@@ -6,6 +6,9 @@ import Link from "next/link";
 import { Navbar } from "@/components/navbar/navbar";
 import { FooterSection } from "@/components/footer/footer-section";
 
+// Revalidate every 60 seconds (ISR)
+export const revalidate = 60;
+
 const builder = imageUrlBuilder(client);
 
 function urlFor(source: any) {
@@ -13,21 +16,26 @@ function urlFor(source: any) {
 }
 
 async function getBlog(slug: string) {
-  const query = `*[_type == "blog" && slug.current == $slug][0] {
-    _id,
-    title,
-    slug,
-    category->{
+  try {
+    const query = `*[_type == "blog" && slug.current == $slug][0] {
       _id,
       title,
-      slug
-    },
-    image,
-    description,
-    body,
-    publishedAt
-  }`;
-  return client.fetch(query, { slug });
+      slug,
+      category->{
+        _id,
+        title,
+        slug
+      },
+      image,
+      description,
+      body,
+      publishedAt
+    }`;
+    return await client.fetch(query, { slug });
+  } catch (error) {
+    console.error('Error fetching blog:', error);
+    return null;
+  }
 }
 
 export default async function BlogPage({
