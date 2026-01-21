@@ -33,6 +33,7 @@ const serviceColumns: ServiceColumn[] = [
     links: [
       { label: "Sales & Outreach", href: "/page12", image: "/page12.png" },
       { label: "Marketing Solutions", href: "/page13", image: "/page13.png" },
+      { label: "Insights That Drive Real Growth", href: "/page15", image: "/page15.png" },
     ],
   },
   {

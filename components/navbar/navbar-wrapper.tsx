@@ -18,7 +18,9 @@ async function getBlogs() {
       title
     }
   }`
-  return client.fetch(query)
+  return client.fetch(query, {}, { 
+    cache: 'no-store' // Disable caching to always get fresh data
+  })
 }
 
 export async function NavbarWrapper() {

@@ -169,6 +169,7 @@ export function ResourcesDropdown({ isOpen, blogs: initialBlogs = [] }: Resource
 
                 <ul className="space-y-1">
                   {[
+                    { label: "Insights That Drive Real Growth", href: "/page15" },
                     { label: "Case Studies", href: "#" },
                     { label: "Documentation", href: "#" },
                     { label: "Support", href: "#" },
