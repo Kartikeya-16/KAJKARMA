@@ -17,6 +17,8 @@ import { WeCraftSection } from "@/components/we-craft/we-craft-section";
 import { OurPackageSection } from "@/components/package/our-package-section";
 import { HowItWorksSection } from "@/components/how-it-works/how-it-works-section";
 // import { BlogsSection } from "@/components/blogs/blogs-section";
+import { HeroSectionsCarousel } from "@/components/hero/hero-sections-carousel";
+
 
 
 
@@ -26,7 +28,8 @@ export default function Home() {
     <main className="flex min-h-screen flex-col bg-white">
       <NavbarWrapper />
   
-      <HeroCarousel />
+      {/* <HeroCarousel /> */}
+      <HeroSectionsCarousel/>
       {/* <WhatWeDoSection />
       <WhatAutomationSection />
       <ExploreAutomationsSection />
