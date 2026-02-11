@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   title: "KajKarma",
   description: "Strategic Solutions, AI Automation, and Digital Products",
   icons: {
-    icon: "/logo.svg",
-    shortcut: "/logo.svg",
-    apple: "/logo.svg",
+    icon: "/KAJKARMA SIGN1 1 (2).svg",
+    shortcut: "/KAJKARMA SIGN1 1 (2).svg",
+    apple: "/KAJKARMA SIGN1 1 (2).svg",
   },
 };
 
